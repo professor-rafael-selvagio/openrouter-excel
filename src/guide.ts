@@ -6,27 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // OS installation tabs (Windows / macOS / Excel Web)
-  const tabButtons = document.querySelectorAll<HTMLButtonElement>('[data-os-tab]');
-  const tabPanels = document.querySelectorAll<HTMLElement>('[data-os-panel]');
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.osTab;
-      if (!target) return;
-
-      tabButtons.forEach((b) => {
-        const active = b.dataset.osTab === target;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-
-      tabPanels.forEach((panel) => {
-        panel.classList.toggle('active', panel.dataset.osPanel === target);
-      });
-    });
-  });
-
   // Copy buttons for prompts and paths
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -47,5 +26,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1800);
       }
     });
+  });
+
+  // Image Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  function closeLightbox() {
+    lightbox?.classList.remove('open');
+  }
+
+  document.querySelectorAll<HTMLImageElement>('img[data-zoom]').forEach((img) => {
+    img.addEventListener('click', () => {
+      if (!lightbox || !lightboxImg || !lightboxCaption) return;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = img.dataset.caption || img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
   });
 });
