@@ -227,3 +227,118 @@ export async function runAgentTurn({
     toolLogs: allToolLogs,
   };
 }
+
+export interface ConsolidatedPromptResult {
+  title: string;
+  prompt: string;
+}
+
+const CONSOLIDATE_SYSTEM_PROMPT = `Você é um especialista em engenharia de prompts para automação de planilhas no Microsoft Excel.
+O usuário realizou uma sessão com vários pedidos sequenciais ao assistente do Excel (incluindo ajustes, correções ou complementos).
+
+Sua tarefa é gerar UM ÚNICO PROMPT FINAL consolidado, claro, completo e autocontido em português do Brasil, que reproduza todo o resultado desejado da sessão de uma só vez em uma planilha nova.
+
+Regras obrigatórias:
+1. Unifique todos os pedidos do usuário em uma instrução lógica e bem estruturada (ex.: estrutura/abas, colunas e dados/fórmulas, formatação visual/numérica e gráficos).
+2. Se o usuário corrigiu ou alterou algo ao longo da sessão (ex.: pediu 5% e depois mudou para 8%, ou mudou uma cor/fórmula), mantenha APENAS a decisão final, descartando tentativas intermediárias descartadas.
+3. Escreva o prompt na voz do usuário dando uma ordem direta ao assistente (ex.: "Crie na célula A1 uma tabela...").
+4. Formato estrito de resposta:
+   - Na primeira linha escreva exatamente: TÍTULO: <um título curto de 3 a 6 palavras>
+   - Deixe uma linha em branco e escreva APENAS o texto do prompt final consolidado (sem blocos markdown \`\`\`, sem introduções como "Aqui está o prompt" e sem explicações extras).`;
+
+export async function generateConsolidatedPrompt({
+  apiKey,
+  model,
+  history,
+}: {
+  apiKey: string;
+  model: string;
+  history: ChatMessage[];
+}): Promise<ConsolidatedPromptResult> {
+  const validMessages = history.filter((m) => !m.isError);
+  const userPrompts = validMessages.filter((m) => m.role === 'user');
+
+  if (userPrompts.length === 0) {
+    throw new Error('Ainda não há prompts enviados nesta sessão para consolidar.');
+  }
+
+  const transcript = validMessages
+    .map((m, idx) => {
+      if (m.role === 'user') {
+        return `[Pedido do Usuário #${idx + 1}]: ${m.content}`;
+      }
+      const toolsSummary =
+        m.toolLogs && m.toolLogs.length > 0
+          ? ` (Ferramentas executadas: ${m.toolLogs.map((t) => t.name).join(', ')})`
+          : '';
+      return `[Resumo do Assistente${toolsSummary}]: ${m.content}`;
+    })
+    .join('\n\n');
+
+  const response = await fetch(`${OPENROUTER_BASE_URL}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+      'HTTP-Referer':
+        typeof window !== 'undefined'
+          ? window.location.origin
+          : 'https://professor-rafael-selvagio.github.io',
+      'X-Title': 'OpenRouter Excel',
+    },
+    body: JSON.stringify({
+      model,
+      messages: [
+        { role: 'system', content: CONSOLIDATE_SYSTEM_PROMPT },
+        {
+          role: 'user',
+          content: `Histórico da sessão no Excel:\n\n${transcript}\n\nGere agora o TÍTULO e o prompt final consolidado:`,
+        },
+      ],
+    }),
+  });
+
+  if (!response.ok) {
+    let detail = `HTTP ${response.status}`;
+    try {
+      const errJson = (await response.json()) as { error?: { message?: string } };
+      if (errJson?.error?.message) detail = errJson.error.message;
+    } catch {
+      // Ignore parse error
+    }
+    throw new Error(`Erro ao gerar prompt consolidado: ${detail}`);
+  }
+
+  const data = (await response.json()) as {
+    choices?: Array<{ message?: { content?: string | null } }>;
+  };
+
+  const rawText = data.choices?.[0]?.message?.content?.trim() ?? '';
+  if (!rawText) {
+    throw new Error('O modelo retornou uma resposta vazia ao consolidar o prompt.');
+  }
+
+  const now = new Date();
+  const fallbackTitle = `Sessão ${now.toLocaleDateString('pt-BR')} ${now.toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  })}`;
+
+  const lines = rawText.split(/\r?\n/);
+  const firstLine = lines[0]?.trim() ?? '';
+  const titleMatch = firstLine.match(/^T[ÍI]TULO\s*:\s*(.+)$/i);
+
+  if (titleMatch) {
+    const parsedTitle = titleMatch[1].trim().replace(/^["']|["']$/g, '') || fallbackTitle;
+    const body = lines.slice(1).join('\n').trim();
+    return {
+      title: parsedTitle,
+      prompt: body || rawText,
+    };
+  }
+
+  return {
+    title: fallbackTitle,
+    prompt: rawText,
+  };
+}

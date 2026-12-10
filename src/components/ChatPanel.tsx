@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { executeExcelTool, getSelectionSummary } from '../excel/executor';
 import { runAgentTurn } from '../services/openrouter';
-import type { ChatMessage, SelectionSummary, ToolExecutionLog } from '../types';
+import { loadSavedPrompts, persistSavedPrompts } from '../services/storage';
+import type { ChatMessage, SavedPrompt, SelectionSummary, ToolExecutionLog } from '../types';
+import { PromptsModal, type PromptsModalTab } from './PromptsModal';
 
 interface ChatPanelProps {
   apiKey: string;
@@ -32,7 +34,16 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
   const [isSending, setIsSending] = useState(false);
   const [liveTools, setLiveTools] = useState<ToolExecutionLog[]>([]);
   const [selection, setSelection] = useState<SelectionSummary | null>(null);
+  const [savedPrompts, setSavedPrompts] = useState<SavedPrompt[]>(() => loadSavedPrompts());
+  const [promptsModalState, setPromptsModalState] = useState<{
+    open: boolean;
+    tab: PromptsModalTab;
+    autoGenerate?: boolean;
+    draftToSave?: string;
+  }>({ open: false, tab: 'saved' });
+
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const composerRef = useRef<HTMLTextAreaElement | null>(null);
 
   const refreshSelection = async () => {
     const summary = await getSelectionSummary();
@@ -46,6 +57,42 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, liveTools, isSending]);
+
+  const handleSavePrompt = (title: string, content: string, existingId?: string) => {
+    setSavedPrompts((prev) => {
+      let next: SavedPrompt[];
+      if (existingId) {
+        next = prev.map((item) =>
+          item.id === existingId ? { ...item, title, content } : item
+        );
+      } else {
+        const newItem: SavedPrompt = {
+          id: createId(),
+          title,
+          content,
+          createdAt: Date.now(),
+        };
+        next = [newItem, ...prev];
+      }
+      persistSavedPrompts(next);
+      return next;
+    });
+  };
+
+  const handleDeletePrompt = (id: string) => {
+    setSavedPrompts((prev) => {
+      const next = prev.filter((item) => item.id !== id);
+      persistSavedPrompts(next);
+      return next;
+    });
+  };
+
+  const handleUsePrompt = (content: string) => {
+    setInput(content);
+    window.setTimeout(() => {
+      composerRef.current?.focus();
+    }, 50);
+  };
 
   const sendMessage = async (textToSend?: string) => {
     const text = (textToSend ?? input).trim();
@@ -117,6 +164,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
   };
 
   const shortModelName = model.includes('/') ? model.split('/').slice(1).join('/') : model;
+  const userPromptsCount = messages.filter((m) => m.role === 'user' && !m.isError).length;
 
   return (
     <div className="chat-shell">
@@ -131,6 +179,20 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
           </div>
         </div>
         <div className="header-actions">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() =>
+              setPromptsModalState({
+                open: true,
+                tab: userPromptsCount > 0 ? 'session' : 'saved',
+              })
+            }
+            title="Gerar prompt final da sessão e gerenciar prompts salvos"
+            disabled={isSending}
+          >
+            Prompts{savedPrompts.length > 0 ? ` (${savedPrompts.length})` : ''}
+          </button>
           <button
             type="button"
             className="icon-btn"
@@ -200,19 +262,37 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
 
         {messages.map((msg) => (
           <div key={msg.id} className={`msg-row ${msg.role}`}>
-            <div className={`msg-bubble ${msg.role} ${msg.isError ? 'error' : ''}`}>
-              {msg.toolLogs && msg.toolLogs.length > 0 && (
-                <div className="tool-logs">
-                  {msg.toolLogs.map((t) => (
-                    <div key={t.id} className={`tool-pill ${t.status}`}>
-                      <span>{t.status === 'error' ? '✕' : '✓'}</span>
-                      <span className="tool-name">{t.name}</span>
-                      {t.summary && <span className="tool-summary">({t.summary})</span>}
-                    </div>
-                  ))}
-                </div>
+            <div className="msg-col">
+              <div className={`msg-bubble ${msg.role} ${msg.isError ? 'error' : ''}`}>
+                {msg.toolLogs && msg.toolLogs.length > 0 && (
+                  <div className="tool-logs">
+                    {msg.toolLogs.map((t) => (
+                      <div key={t.id} className={`tool-pill ${t.status}`}>
+                        <span>{t.status === 'error' ? '✕' : '✓'}</span>
+                        <span className="tool-name">{t.name}</span>
+                        {t.summary && <span className="tool-summary">({t.summary})</span>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="msg-text">{msg.content}</div>
+              </div>
+              {msg.role === 'user' && (
+                <button
+                  type="button"
+                  className="msg-save-link"
+                  onClick={() =>
+                    setPromptsModalState({
+                      open: true,
+                      tab: 'saved',
+                      draftToSave: msg.content,
+                    })
+                  }
+                  title="Salvar este prompt nos seus favoritos"
+                >
+                  Salvar prompt
+                </button>
               )}
-              <div className="msg-text">{msg.content}</div>
             </div>
           </div>
         ))}
@@ -241,8 +321,45 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
         <div ref={bottomRef} />
       </main>
 
+      {(userPromptsCount > 0 || input.trim().length > 0) && !isSending && (
+        <div className="composer-toolbar">
+          {userPromptsCount > 0 && (
+            <button
+              type="button"
+              className="consolidate-pill"
+              onClick={() =>
+                setPromptsModalState({
+                  open: true,
+                  tab: 'session',
+                  autoGenerate: true,
+                })
+              }
+              title="Usa a IA para juntar todos os pedidos desta conversa em um único prompt final"
+            >
+              Gerar prompt final da sessão ({userPromptsCount})
+            </button>
+          )}
+          {input.trim().length > 0 && (
+            <button
+              type="button"
+              className="save-draft-link"
+              onClick={() =>
+                setPromptsModalState({
+                  open: true,
+                  tab: 'saved',
+                  draftToSave: input.trim(),
+                })
+              }
+            >
+              Salvar texto digitado
+            </button>
+          )}
+        </div>
+      )}
+
       <footer className="chat-composer">
         <textarea
+          ref={composerRef}
           className="composer-input"
           rows={2}
           placeholder="Ex: Crie uma planilha de gastos em A1 ou formate a seleção..."
@@ -260,6 +377,22 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
           Enviar
         </button>
       </footer>
+
+      {promptsModalState.open && (
+        <PromptsModal
+          apiKey={apiKey}
+          model={model}
+          history={messages}
+          savedPrompts={savedPrompts}
+          initialTab={promptsModalState.tab}
+          autoGenerateOnOpen={promptsModalState.autoGenerate}
+          initialDraftToSave={promptsModalState.draftToSave}
+          onSavePrompt={handleSavePrompt}
+          onDeletePrompt={handleDeletePrompt}
+          onUsePrompt={handleUsePrompt}
+          onClose={() => setPromptsModalState({ open: false, tab: 'saved' })}
+        />
+      )}
     </div>
   );
 };

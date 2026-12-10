@@ -1,7 +1,8 @@
-import type { AppSettings, ModelOption } from '../types';
+import type { AppSettings, ModelOption, SavedPrompt } from '../types';
 
 const API_KEY_STORAGE_KEY = 'openrouter_excel_api_key';
 const MODEL_STORAGE_KEY = 'openrouter_excel_model';
+const SAVED_PROMPTS_STORAGE_KEY = 'openrouter_excel_saved_prompts';
 
 export const DEFAULT_MODEL = 'openai/gpt-4o-mini';
 
@@ -60,6 +61,33 @@ export function saveModel(model: string): void {
 export function clearApiKey(): void {
   try {
     localStorage.removeItem(API_KEY_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function loadSavedPrompts(): SavedPrompt[] {
+  try {
+    const raw = localStorage.getItem(SAVED_PROMPTS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is SavedPrompt =>
+        typeof item === 'object' &&
+        item !== null &&
+        typeof item.id === 'string' &&
+        typeof item.title === 'string' &&
+        typeof item.content === 'string'
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function persistSavedPrompts(prompts: SavedPrompt[]): void {
+  try {
+    localStorage.setItem(SAVED_PROMPTS_STORAGE_KEY, JSON.stringify(prompts));
   } catch {
     // Ignore storage errors
   }

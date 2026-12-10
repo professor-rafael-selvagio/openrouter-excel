@@ -55,3 +55,10 @@ export interface ModelOption {
   id: string;
   label: string;
 }
+
+export interface SavedPrompt {
+  id: string;
+  title: string;
+  content: string;
+  createdAt: number;
+}
