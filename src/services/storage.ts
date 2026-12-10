@@ -7,20 +7,28 @@ export const DEFAULT_MODEL = 'openai/gpt-4o-mini';
 
 export const CURATED_MODELS: ModelOption[] = [
   { id: 'openai/gpt-4o-mini', label: 'GPT-4o Mini (Rápido e econômico)' },
+  { id: 'anthropic/claude-haiku-5.5', label: 'Claude Haiku 5.5 (Ultra rápido e barato)' },
+  { id: 'anthropic/claude-sonnet-5.5', label: 'Claude Sonnet 5.5 (Excelente em raciocínio)' },
+  { id: 'google/gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (Ágil e moderno)' },
   { id: 'openai/gpt-4o', label: 'GPT-4o (Alta precisão)' },
-  { id: 'anthropic/claude-sonnet-4', label: 'Claude Sonnet 4 (Excelente em raciocínio)' },
-  { id: 'google/gemini-2.5-flash', label: 'Gemini 2.5 Flash (Ágil e moderno)' },
-  { id: 'google/gemini-2.5-pro', label: 'Gemini 2.5 Pro (Análises complexas)' },
   { id: 'deepseek/deepseek-chat-v3-0324', label: 'DeepSeek V3 (Custo-benefício)' },
+  { id: 'google/gemma-4-31b-it:free', label: 'Gemma 4 31B (Gratuito • :free)' },
 ];
+
+const LEGACY_MODEL_MIGRATIONS: Record<string, string> = {
+  'anthropic/claude-sonnet-4': 'anthropic/claude-sonnet-5.5',
+  'google/gemini-2.5-flash': 'google/gemini-4-hydrogen',
+  'google/gemini-2.5-pro': 'google/gemini-4-hydrogen',
+};
 
 export function loadSettings(): AppSettings {
   try {
     const apiKey = localStorage.getItem(API_KEY_STORAGE_KEY) ?? '';
-    const model = localStorage.getItem(MODEL_STORAGE_KEY) ?? DEFAULT_MODEL;
+    const rawModel = (localStorage.getItem(MODEL_STORAGE_KEY) ?? DEFAULT_MODEL).trim();
+    const model = LEGACY_MODEL_MIGRATIONS[rawModel] ?? (rawModel || DEFAULT_MODEL);
     return {
       apiKey: apiKey.trim(),
-      model: model.trim() || DEFAULT_MODEL,
+      model,
     };
   } catch {
     return { apiKey: '', model: DEFAULT_MODEL };

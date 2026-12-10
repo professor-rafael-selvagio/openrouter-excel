@@ -6,10 +6,11 @@
   "description": "Suplemento do Excel com OpenRouter para editar e manipular planilhas usando IA.",
   "scripts": {
     "dev": "vite --port 3000 --strictPort",
-    "build": "vite build",
+    "build": "vite build && node scripts/copy-downloads.mjs",
     "preview": "vite preview --port 3000",
     "typecheck": "tsc --noEmit",
     "generate:icons": "node scripts/generate-icons.mjs",
+    "generate:qr": "node scripts/generate-qr.mjs",
     "install:excel": "bash scripts/install-mac.sh",
     "uninstall:excel": "bash scripts/uninstall-mac.sh"
   },
@@ -23,6 +24,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "office-addin-dev-certs": "^1.13.4",
+    "qrcode": "^1.5.4",
     "typescript": "^5.7.2",
     "vite": "^6.0.0"
   }

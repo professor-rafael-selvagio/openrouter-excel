@@ -1,548 +1,655 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manual do Usuário — OpenRouter AI para Excel</title>
-    <link rel="icon" type="image/png" href="./assets/icon-32.png" />
-    <link rel="stylesheet" href="/src/guide.css" />
-  </head>
-  <body>
-    <!-- Topbar -->
-    <header class="topbar no-print">
-      <div class="topbar-inner">
-        <div class="brand">
-          <span class="brand-mark">OR</span>
-          <span>Manual • OpenRouter AI para Excel</span>
-        </div>
-        <nav class="nav-links" aria-label="Capítulos do manual">
-          <a href="#cap-1">01. Conta e Chave</a>
-          <a href="#cap-2">02. Instalação</a>
-          <a href="#cap-3">03. Ativação</a>
-          <a href="#cap-4">04. Uso Prático</a>
-          <a href="#cap-5">05. Dúvidas</a>
-        </nav>
-        <button type="button" class="pdf-btn" data-print-pdf>
-          Salvar em PDF
-        </button>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual do Usuário — OpenRouter AI para Excel</title>
+  <meta name="description"
+    content="Manual passo a passo para instalar e utilizar o suplemento OpenRouter AI no Microsoft Excel (Windows, macOS e Excel Web) para criar tabelas, fórmulas, formatações e gráficos com IA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Manual do Usuário — OpenRouter AI para Excel" />
+  <meta property="og:description"
+    content="Aprenda a criar sua chave no OpenRouter, instalar em 1 clique e automatizar planilhas no Excel com Inteligência Artificial." />
+  <meta property="og:url" content="https://professor-rafael-selvagio.github.io/openrouter-excel/" />
+  <meta property="og:image"
+    content="https://professor-rafael-selvagio.github.io/openrouter-excel/manual/15-resultado-excel.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Manual do Usuário — OpenRouter AI para Excel" />
+  <meta name="twitter:description"
+    content="Instale em 1 clique e utilize modelos de IA do OpenRouter diretamente dentro do Microsoft Excel." />
+  <meta name="twitter:image"
+    content="https://professor-rafael-selvagio.github.io/openrouter-excel/manual/15-resultado-excel.jpg" />
+  <link rel="icon" type="image/png" href="./assets/icon-32.png" />
+  <link rel="stylesheet" href="/src/guide.css" />
+</head>
+
+<body>
+  <!-- Topbar -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">OR</span>
+        <span>Manual • OpenRouter AI para Excel</span>
       </div>
-    </header>
-
-    <main class="container">
-      <!-- Manual Cover -->
-      <section class="manual-cover">
-        <div class="manual-meta">
-          <span class="meta-pill meta-pill-red">Manual do Usuário</span>
-          <span class="meta-pill">Edição 1.0</span>
-          <span class="meta-pill">Windows • macOS • Excel Web</span>
-          <span class="meta-pill">Rafael de Sena Selvagio • SENAI-SP</span>
-        </div>
-        <h1>OpenRouter AI para Microsoft Excel</h1>
-        <p>
-          Guia oficial passo a passo para criar sua conta no OpenRouter, gerar sua chave de API, instalar o suplemento no Excel sem complicação e utilizar Inteligência Artificial diretamente na planilha para criar tabelas, fórmulas, formatações e gráficos.
-        </p>
-        <div class="cover-actions no-print">
-          <a
-            class="btn-red"
-            href="https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/scripts/instalar-windows.bat"
-            download="instalar-windows.bat"
-          >
-            Baixar Instalador Windows (.bat)
-          </a>
-          <a
-            class="btn-silver"
-            href="https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/manifest.xml"
-            download="manifest.xml"
-          >
-            Baixar manifest.xml (Mac / Web)
-          </a>
-          <button type="button" class="btn-silver" data-print-pdf>
-            Imprimir / Salvar em PDF
-          </button>
-        </div>
-      </section>
-
-      <!-- Table of Contents -->
-      <nav class="toc-box" aria-label="Sumário do manual">
-        <div class="toc-title">Sumário</div>
-        <div class="toc-grid">
-          <a class="toc-item" href="#cap-1"><span class="toc-num">01</span> Conta e Chave de API</a>
-          <a class="toc-item" href="#cap-2"><span class="toc-num">02</span> Download e Instalação</a>
-          <a class="toc-item" href="#cap-3"><span class="toc-num">03</span> Ativação no Excel</a>
-          <a class="toc-item" href="#cap-4"><span class="toc-num">04</span> Uso Prático na Planilha</a>
-          <a class="toc-item" href="#cap-5"><span class="toc-num">05</span> Dúvidas e Desinstalação</a>
-        </div>
+      <nav class="nav-links" aria-label="Capítulos do manual">
+        <a href="#resumo">Resumo</a>
+        <a href="#cap-1">01. Conta e Chave</a>
+        <a href="#cap-2">02. Instalação</a>
+        <a href="#cap-3">03. Ativação</a>
+        <a href="#cap-4">04. Uso Prático</a>
+        <a href="#cap-5">05. Dúvidas</a>
       </nav>
-
-      <!-- Capítulo 01 -->
-      <section id="cap-1" class="chapter">
-        <div class="chapter-head">
-          <span class="chapter-badge">CAPÍTULO 01</span>
-          <h2>Criação da Conta e Chave de API no OpenRouter</h2>
-        </div>
-
-        <ol class="proc-list">
-          <li>Acesse <a href="https://openrouter.ai" target="_blank" rel="noreferrer"><strong>openrouter.ai</strong></a> e clique em <strong>Sign In</strong> no canto superior direito para criar ou acessar sua conta (você pode entrar rapidamente com Google, GitHub ou e-mail).</li>
-          <li>Após entrar, acesse <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer"><strong>openrouter.ai/keys</strong></a> (ou clique em <strong>Keys</strong> no menu lateral esquerdo) e clique no botão <strong>+ New key</strong> (veja a <em>Figura 1</em>).</li>
-          <li>Na janela <strong>Create API key</strong> (<em>Figura 2</em>):
-            <ul>
-              <li>Em <strong>Name *</strong>, digite um nome identificador, como <code>Excel</code>.</li>
-              <li>Em <strong>Expiration *</strong>, recomendamos selecionar <strong><code>1 day</code></strong> para manter a chave ativa por apenas 1 dia e evitar problemas caso esqueça a conta conectada em algum computador (em computadores pessoais, você pode escolher um prazo maior se preferir).</li>
-              <li>Em <strong>Credit limit *</strong>, defina o limite desejado (ou mantenha <code>No limit</code>).</li>
-              <li>Clique em <strong>Create</strong>.</li>
-            </ul>
-          </li>
-          <li>Na tela <strong>Your new key</strong> (<em>Figura 3</em>), clique no ícone de copiar ao lado da chave <code>sk-or-v1-...</code> e guarde-a em um local seguro.</li>
-        </ol>
-
-        <div class="note-red">
-          <strong>Importante:</strong> Por segurança, o OpenRouter exibe a chave completa <strong>uma única vez</strong> no momento da criação. Se você fechar a janela sem copiar, será necessário gerar uma nova chave.
-        </div>
-
-        <figure class="figure figure-full">
-          <div class="figure-img-wrap">
-            <img
-              src="./manual/01-openrouter-keys.png"
-              alt="Tela Keys no painel do OpenRouter com o botão New key"
-              data-zoom
-              data-caption="Figura 1 — Painel do OpenRouter na aba Keys, com o botão + New key no canto superior direito."
-            />
-          </div>
-          <figcaption><span class="fig-label">Figura 1 —</span> Painel do OpenRouter na aba <strong>Keys</strong>; clique em <strong>+ New key</strong> para gerar sua chave.</figcaption>
-        </figure>
-
-        <div class="figure-grid-2">
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/02-create-api-key.png"
-                alt="Formulário Create API key preenchido com o nome Excel"
-                data-zoom
-                data-caption="Figura 2 — Preenchimento do nome da chave (Excel), expiração e limite de créditos."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 2 —</span> Preenchimento do nome (<code>Excel</code>), validade e limite antes de clicar em <strong>Create</strong>.</figcaption>
-          </figure>
-
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/03-your-new-key.png"
-                alt="Janela Your new key exibindo a chave sk-or-v1 e botão copiar"
-                data-zoom
-                data-caption="Figura 3 — Chave gerada (sk-or-v1-...). Clique no ícone à direita para copiar."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 3 —</span> Chave criada com sucesso. Copie imediatamente clicando no botão ao lado de <code>sk-or-v1-...</code>.</figcaption>
-          </figure>
-        </div>
-
-        <div class="note-silver">
-          <strong>Sobre créditos e modelos gratuitos:</strong> Você pode usar modelos gratuitos (terminados em <code>:free</code>) sem gastar nada, ou adicionar um crédito pequeno (ex.: US$ 5) em <a href="https://openrouter.ai/credits" target="_blank" rel="noreferrer"><strong>openrouter.ai/credits</strong></a> para usar modelos rápidos como <code>openai/gpt-4o-mini</code> e <code>google/gemini-2.5-flash</code>.
-        </div>
-      </section>
-
-      <!-- Capítulo 02 -->
-      <section id="cap-2" class="chapter">
-        <div class="chapter-head">
-          <span class="chapter-badge">CAPÍTULO 02</span>
-          <h2>Download e Instalação no Excel</h2>
-        </div>
-
-        <p style="margin-top: 0;">
-          O suplemento já está hospedado online no GitHub Pages — você <strong>não precisa instalar Node.js nem manter nenhum servidor rodando</strong>. Siga as instruções para o seu sistema operacional.
-        </p>
-
-        <h3 class="sub-heading">2.1 Instalação no Windows (1 clique — sem Administrador)</h3>
-        <ol class="proc-list">
-          <li>Baixe o instalador clicando com o botão direito em <a href="https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/scripts/instalar-windows.bat" download="instalar-windows.bat"><strong>instalar-windows.bat</strong></a> e escolhendo <strong>Salvar link como...</strong></li>
-          <li><strong>Atenção ao nome do arquivo:</strong> o Windows pode sugerir salvar como <code>instalar-windows.bat.txt</code> (<em>Figura 4</em>). Apague o <code>.txt</code> do final para que o nome fique exatamente <code>instalar-windows.bat</code> (<em>Figura 5</em>) e clique em <strong>Salvar</strong>.</li>
-          <li>Abra a pasta <strong>Downloads</strong> e dê um <strong>duplo clique</strong> em <code>instalar-windows.bat</code> (<em>Figura 6</em>).</li>
-          <li>Se aparecer o <strong>Aviso de Segurança</strong> do Windows (<em>Figura 7</em>), clique em <strong>Executar</strong>.</li>
-          <li>Uma janela preta abrirá e exibirá <strong>Instalacao concluida com sucesso!</strong> (<em>Figura 8</em>). Pressione qualquer tecla para fechar.</li>
-        </ol>
-
-        <div class="note-red">
-          <strong>Atenção:</strong> Se o arquivo ficar salvo como <code>.bat.txt</code>, ele abrirá como texto no Bloco de Notas em vez de instalar. Certifique-se de remover o <code>.txt</code> conforme mostrado nas <em>Figuras 4 e 5</em>.
-        </div>
-
-        <div class="figure-grid-2">
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/04-salvar-como-txt.png"
-                alt="Janela Salvar como mostrando instalar-windows.bat.txt"
-                data-zoom
-                data-caption="Figura 4 — Atenção: o navegador pode adicionar .txt no final do nome do arquivo."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 4 —</span> O navegador pode acrescentar <code>.txt</code> no final do nome. Selecione e apague o <code>.txt</code>.</figcaption>
-          </figure>
-
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/05-salvar-como-bat.png"
-                alt="Janela Salvar como com o nome correto instalar-windows.bat"
-                data-zoom
-                data-caption="Figura 5 — Nome correto: instalar-windows.bat antes de clicar em Salvar."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 5 —</span> Nome corrigido para <code>instalar-windows.bat</code>. Clique em <strong>Salvar</strong>.</figcaption>
-          </figure>
-        </div>
-
-        <div class="figure-grid-2" style="margin-top: 16px;">
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/06-downloads-bat.png"
-                alt="Arquivo instalar-windows.bat na pasta Downloads"
-                data-zoom
-                data-caption="Figura 6 — Arquivo instalar-windows.bat pronto na pasta Downloads."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 6 —</span> Localize <code>instalar-windows.bat</code> em <strong>Downloads</strong> e dê um duplo clique.</figcaption>
-          </figure>
-
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/07-aviso-seguranca.png"
-                alt="Aviso de Segurança do Windows com o botão Executar"
-                data-zoom
-                data-caption="Figura 7 — Aviso de Segurança do Windows. Clique em Executar para prosseguir."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 7 —</span> No Aviso de Segurança, clique em <strong>Executar</strong>.</figcaption>
-          </figure>
-        </div>
-
-        <figure class="figure figure-full" style="margin-top: 16px;">
-          <div class="figure-img-wrap">
-            <img
-              src="./manual/08-terminal-instalado.jpg"
-              alt="Prompt de comando exibindo Instalacao concluida com sucesso"
-              data-zoom
-              data-caption="Figura 8 — Confirmação de instalação concluída com sucesso no terminal do Windows."
-            />
-          </div>
-          <figcaption><span class="fig-label">Figura 8 —</span> Confirmação de instalação concluída com sucesso. Pressione qualquer tecla para fechar a janela.</figcaption>
-        </figure>
-
-        <div class="alt-grid">
-          <div class="alt-box">
-            <h3>2.2 Instalação no macOS</h3>
-            <ol class="proc-list" style="margin-bottom: 6px;">
-              <li>Baixe o <a href="https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/manifest.xml" download="manifest.xml"><strong>manifest.xml</strong></a> (ou rode <code>npm run install:excel</code>).</li>
-              <li>
-                No Finder, pressione <code>Cmd + Shift + G</code> e acesse:
-                <code>~/Library/Containers/com.microsoft.Excel/Data/Documents/</code>
-                <button type="button" class="copy-btn no-print" data-copy="~/Library/Containers/com.microsoft.Excel/Data/Documents/" style="margin-top:6px;">Copiar caminho</button>
-              </li>
-              <li>Crie a pasta <code>wef</code> e coloque o <code>manifest.xml</code> dentro dela.</li>
-              <li>Feche o Excel com <strong><code>Cmd + Q</code></strong> e abra novamente.</li>
-            </ol>
-          </div>
-          <div class="alt-box">
-            <h3>2.3 Instalação no Excel Web</h3>
-            <ol class="proc-list" style="margin-bottom: 6px;">
-              <li>Baixe o <a href="https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/manifest.xml" download="manifest.xml"><strong>manifest.xml</strong></a>.</li>
-              <li>Abra sua planilha em <a href="https://excel.office.com" target="_blank" rel="noreferrer"><strong>excel.office.com</strong></a>.</li>
-              <li>Vá em <strong>Página Inicial → Suplementos → Mais Suplementos</strong>.</li>
-              <li>Em <strong>Meus Suplementos</strong>, clique em <strong>Carregar Meu Suplemento</strong> e selecione o <code>manifest.xml</code>.</li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- Capítulo 03 -->
-      <section id="cap-3" class="chapter">
-        <div class="chapter-head">
-          <span class="chapter-badge">CAPÍTULO 03</span>
-          <h2>Ativação e Conexão Inicial no Excel</h2>
-        </div>
-
-        <ol class="proc-list">
-          <li><strong>Feche e abra novamente</strong> o Microsoft Excel para carregar o novo suplemento.</li>
-          <li>Na aba <strong>Página Inicial</strong>, clique em <strong>Suplementos</strong> (canto direito) e selecione <strong>OpenRouter AI</strong> na seção <strong>Suplementos do Desenvolvedor</strong> (<em>Figura 9</em>). Nas próximas vezes, o botão <strong>OpenRouter AI</strong> também ficará disponível diretamente na faixa de opções.</li>
-          <li>Na primeira abertura, o painel lateral exibirá a tela <strong>Conectar ao OpenRouter</strong> (<em>Figura 10</em>).</li>
-          <li>Cole sua chave <code>sk-or-v1-...</code> no campo <strong>Chave de API (API Key)</strong>, escolha o <strong>Modelo padrão</strong> (ex.: <code>GPT-4o Mini</code>) e clique em <strong>Validar e Continuar</strong> (<em>Figura 11</em>).</li>
-          <li>Se o Windows/Edge exibir a janela <strong>Salvar sua senha</strong> (<em>Figura 12</em>), clique em <strong>Agora não</strong> — sua chave já fica salva localmente pelo próprio suplemento.</li>
-        </ol>
-
-        <div class="figure-grid-2">
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/09-excel-suplementos.png"
-                alt="Menu Suplementos no Excel exibindo OpenRouter AI em Suplementos do Desenvolvedor"
-                data-zoom
-                data-caption="Figura 9 — Botão Suplementos na faixa de opções exibindo OpenRouter AI."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 9 —</span> Clique em <strong>Suplementos</strong> e selecione <strong>OpenRouter AI</strong> em <em>Suplementos do Desenvolvedor</em>.</figcaption>
-          </figure>
-
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/10-conectar-openrouter.png"
-                alt="Painel lateral Conectar ao OpenRouter no Excel"
-                data-zoom
-                data-caption="Figura 10 — Tela inicial do painel solicitando a chave de API do OpenRouter."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 10 —</span> Tela de primeira abertura do painel <strong>OpenRouter AI</strong>.</figcaption>
-          </figure>
-        </div>
-
-        <div class="figure-grid-2" style="margin-top: 16px;">
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/11-colar-chave.png"
-                alt="Chave de API colada e botão Validar e Continuar"
-                data-zoom
-                data-caption="Figura 11 — Cole sua chave sk-or-v1-... e clique em Validar e Continuar."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 11 —</span> Chave colada no campo de API Key; clique em <strong>Validar e Continuar</strong>.</figcaption>
-          </figure>
-
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/12-salvar-senha.png"
-                alt="Pop-up Salvar sua senha do navegador no Excel"
-                data-zoom
-                data-caption="Figura 12 — Pop-up Salvar sua senha: basta clicar em Agora não."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 12 —</span> Se aparecer o aviso <strong>Salvar sua senha</strong>, clique em <strong>Agora não</strong>.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- Capítulo 04 -->
-      <section id="cap-4" class="chapter">
-        <div class="chapter-head">
-          <span class="chapter-badge">CAPÍTULO 04</span>
-          <h2>Uso Prático: Editando Planilhas com IA</h2>
-        </div>
-
-        <ol class="proc-list">
-          <li>Com o chat conectado, o painel exibe o modelo ativo (<code>gpt-4o-mini</code>), a aba atual e a seleção (<code>Aba: Planilha1 • Seleção: A1</code>), além de sugestões rápidas clicáveis (<em>Figura 13</em>).</li>
-          <li>Digite o que deseja fazer em português — por exemplo: <em>"Crie uma tabela com o nome e siglas dos estados do Brasil"</em> — e clique em <strong>Enviar</strong>.</li>
-          <li>O assistente mostrará <em>"Pensando e operando no Excel..."</em> enquanto executa os comandos diretamente na planilha (<em>Figura 14</em>).</li>
-          <li>Ao finalizar, a tabela é criada, nomeada (<code>Tabela_Estados_Brasil</code>) e formatada automaticamente no intervalo <code>A1:B27</code>, com o resumo das ações exibido no chat (<em>Figura 15</em>).</li>
-        </ol>
-
-        <div class="figure-grid-2">
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/13-chat-pronto.png"
-                alt="Painel OpenRouter AI pronto para receber comandos"
-                data-zoom
-                data-caption="Figura 13 — Painel conectado com sugestões rápidas e campo de prompt."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 13 —</span> Chat conectado. Digite seu pedido na caixa inferior e clique em <strong>Enviar</strong>.</figcaption>
-          </figure>
-
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/14-pensando-operando.png"
-                alt="Assistente pensando e operando no Excel"
-                data-zoom
-                data-caption="Figura 14 — Assistente processando a solicitação e operando no Excel."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 14 —</span> Durante a execução, o painel informa o progresso em tempo real.</figcaption>
-          </figure>
-        </div>
-
-        <figure class="figure figure-full" style="margin-top: 16px;">
-          <div class="figure-img-wrap">
-            <img
-              src="./manual/15-resultado-excel.jpg"
-              alt="Tabela dos estados do Brasil criada e formatada no Excel pelo OpenRouter AI"
-              data-zoom
-              data-caption="Figura 15 — Resultado final: Tabela_Estados_Brasil criada e formatada em A1:B27."
-            />
-          </div>
-          <figcaption><span class="fig-label">Figura 15 —</span> Resultado final no Excel: tabela criada, nomeada e formatada automaticamente em <code>A1:B27</code>.</figcaption>
-        </figure>
-
-        <h3 class="sub-heading">Exemplos de prompts prontos para copiar</h3>
-        <div class="prompts-grid">
-          <div class="prompt-card">
-            <div>
-              <div class="prompt-label">Criar planilha</div>
-              <p class="prompt-text">Crie uma tabela de orçamento mensal em A1 com Categoria, Previsto, Realizado, Diferença (fórmula) e uma linha de Total no final.</p>
-            </div>
-            <button type="button" class="copy-btn no-print" data-copy="Crie uma tabela de orçamento mensal em A1 com Categoria, Previsto, Realizado, Diferença (fórmula) e uma linha de Total no final.">Copiar prompt</button>
-          </div>
-          <div class="prompt-card">
-            <div>
-              <div class="prompt-label">Analisar seleção</div>
-              <p class="prompt-text">Analise os dados que selecionei e me dê um resumo com total, média, maior valor, menor valor e principais destaques.</p>
-            </div>
-            <button type="button" class="copy-btn no-print" data-copy="Analise os dados que selecionei e me dê um resumo com total, média, maior valor, menor valor e principais destaques.">Copiar prompt</button>
-          </div>
-          <div class="prompt-card">
-            <div>
-              <div class="prompt-label">Formatar em R$</div>
-              <p class="prompt-text">Formate a tabela selecionada com cabeçalho escuro, texto branco em negrito, valores em R$ e ajuste automático da largura das colunas.</p>
-            </div>
-            <button type="button" class="copy-btn no-print" data-copy="Formate a tabela selecionada com cabeçalho escuro, texto branco em negrito, valores em R$ e ajuste automático da largura das colunas.">Copiar prompt</button>
-          </div>
-          <div class="prompt-card">
-            <div>
-              <div class="prompt-label">Gerar gráfico</div>
-              <p class="prompt-text">Crie um gráfico de colunas a partir dos dados selecionados com o título "Resumo por Categoria".</p>
-            </div>
-            <button type="button" class="copy-btn no-print" data-copy='Crie um gráfico de colunas a partir dos dados selecionados com o título "Resumo por Categoria".'>Copiar prompt</button>
-          </div>
-        </div>
-
-        <h3 class="sub-heading">Configurações: Informações, Escolher Modelo e Excluir a Chave</h3>
-        <ol class="proc-list">
-          <li>Clique no botão <strong>Config</strong> no canto superior direito do painel lateral para abrir as configurações do suplemento (<em>Figura 16</em>).</li>
-          <li>Na janela <strong>Configurações</strong>, você pode visualizar ou editar sua chave de API, abrir a lista <strong>Modelo do OpenRouter</strong> para escolher outro modelo (ou selecionar <em>Outro modelo (digitar ID)...</em> para digitar qualquer ID do catálogo, inclusive modelos <code>:free</code>) e clicar em <strong>Salvar alterações</strong> (<em>Figura 17</em>).</li>
-          <li>Para <strong>excluir/desconectar</strong> sua chave de API deste computador (altamente recomendado ao encerrar o uso em computadores de laboratório ou compartilhados), clique no botão vermelho <strong>Desconectar chave</strong> (<em>Figura 18</em>).</li>
-        </ol>
-
-        <div class="figure-grid-3">
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/16-botao-config.png"
-                alt="Botão Config no topo do painel OpenRouter AI"
-                data-zoom
-                data-caption="Figura 16 — Clique em Config no canto superior direito do painel para abrir as opções."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 16 —</span> Clique em <strong>Config</strong> no topo do painel lateral.</figcaption>
-          </figure>
-
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/17-escolher-modelo.png"
-                alt="Menu suspenso para escolher o modelo do OpenRouter"
-                data-zoom
-                data-caption="Figura 17 — Seletor de modelos do OpenRouter dentro de Configurações."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 17 —</span> Escolha outro modelo na lista ou digite um ID personalizado.</figcaption>
-          </figure>
-
-          <figure class="figure">
-            <div class="figure-img-wrap">
-              <img
-                src="./manual/18-desconectar-chave.png"
-                alt="Botão Salvar alterações e botão Desconectar chave"
-                data-zoom
-                data-caption="Figura 18 — Clique em Salvar alterações ou em Desconectar chave para excluir a chave deste computador."
-              />
-            </div>
-            <figcaption><span class="fig-label">Figura 18 —</span> Clique em <strong>Salvar alterações</strong> ou em <strong>Desconectar chave</strong> para remover a chave.</figcaption>
-          </figure>
-        </div>
-
-        <table class="manual-table">
-          <thead>
-            <tr>
-              <th>Modelo</th>
-              <th>ID no OpenRouter</th>
-              <th>Indicação</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>GPT-4o Mini</strong></td>
-              <td><code>openai/gpt-4o-mini</code></td>
-              <td>Uso diário rápido, excelente custo-benefício.</td>
-            </tr>
-            <tr>
-              <td><strong>Gemini 2.5 Flash</strong></td>
-              <td><code>google/gemini-2.5-flash</code></td>
-              <td>Respostas muito ágeis para tabelas e formatação.</td>
-            </tr>
-            <tr>
-              <td><strong>Claude Sonnet 4</strong></td>
-              <td><code>anthropic/claude-sonnet-4</code></td>
-              <td>Fórmulas avançadas, análises e múltiplas etapas.</td>
-            </tr>
-            <tr>
-              <td><strong>DeepSeek V3</strong></td>
-              <td><code>deepseek/deepseek-chat-v3-0324</code></td>
-              <td>Ótima relação custo-benefício.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- Capítulo 05 -->
-      <section id="cap-5" class="chapter">
-        <div class="chapter-head">
-          <span class="chapter-badge">CAPÍTULO 05</span>
-          <h2>Solução de Problemas e Desinstalação</h2>
-        </div>
-
-        <div class="faq-list">
-          <div class="faq-item">
-            <h3>Minha chave de API fica segura?</h3>
-            <p>Sim. Ela é armazenada apenas localmente (<code>localStorage</code>) no seu Excel e enviada diretamente para a API do OpenRouter, sem passar por nenhum servidor intermediário.</p>
-          </div>
-          <div class="faq-item">
-            <h3>O arquivo instalar-windows.bat abriu no Bloco de Notas em vez de executar</h3>
-            <p>Ele foi salvo com <code>.txt</code> no final (<code>instalar-windows.bat.txt</code>). Renomeie removendo o <code>.txt</code> ou baixe novamente seguindo as <em>Figuras 4 e 5</em>.</p>
-          </div>
-          <div class="faq-item">
-            <h3>As políticas da empresa bloqueiam edição de registro no Windows</h3>
-            <p>Utilize a opção <strong>Excel Web</strong> (Seção 2.3): abra a planilha em <code>excel.office.com</code> e carregue o arquivo <code>manifest.xml</code> diretamente em <strong>Meus Suplementos → Carregar Meu Suplemento</strong>.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Como desinstalar o suplemento?</h3>
-            <p>No Windows, baixe e execute <a href="https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/scripts/desinstalar-windows.bat" download="desinstalar-windows.bat"><strong>desinstalar-windows.bat</strong></a> e reinicie o Excel. No macOS, execute <code>npm run uninstall:excel</code> ou remova o <code>manifest.xml</code> da pasta <code>wef</code>.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="site-footer">
-        <div>
-          <p class="credits-title">Rafael de Sena Selvagio</p>
-          <p class="credits-sub">
-            SENAI-SP - São Carlos - Faculdade de Tecnologia e Escola SENAI Antonio Adolpho Lobbe | CFP 6.01 - Antonio A. Lobbe
-          </p>
-        </div>
-        <a
-          class="footer-link no-print"
-          href="https://github.com/professor-rafael-selvagio/openrouter-excel"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Repositório no GitHub →
-        </a>
-      </footer>
-    </main>
-
-    <!-- Lightbox Modal -->
-    <div id="lightbox" class="lightbox no-print" role="dialog" aria-modal="true" aria-label="Visualizar imagem ampliada">
-      <div class="lightbox-content">
-        <div class="lightbox-bar">
-          <span id="lightbox-caption"></span>
-          <button type="button" id="lightbox-close" class="lightbox-close">Fechar (Esc)</button>
-        </div>
-        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-      </div>
+      <button type="button" class="pdf-btn" data-print-pdf>
+        Salvar em PDF
+      </button>
     </div>
+  </header>
 
-    <script type="module" src="/src/guide.ts"></script>
-  </body>
+  <main class="container">
+    <!-- Manual Cover -->
+    <section class="manual-cover">
+      <div class="cover-grid">
+        <div>
+          <div class="manual-meta">
+            <span class="meta-pill meta-pill-red">Manual do Usuário</span>
+            <span class="meta-pill">Edição 1.1 • Dez/2026</span>
+            <span class="meta-pill">Windows • macOS • Excel Web</span>
+            <span class="meta-pill">Rafael de Sena Selvagio • SENAI-SP</span>
+          </div>
+          <h1>OpenRouter AI para Microsoft Excel</h1>
+          <p>
+            Manual técnico passo a passo para criar sua conta no OpenRouter, gerar sua chave de API, instalar o
+            suplemento no Excel em 1 clique e utilizar Inteligência Artificial diretamente na planilha para criar
+            tabelas, fórmulas, formatações e gráficos.
+          </p>
+          <div class="cover-actions no-print">
+            <a class="btn-red" href="./downloads/instalar-windows.bat" download="instalar-windows.bat">
+              Baixar Instalador Windows (.bat)
+            </a>
+            <a class="btn-silver" href="./downloads/instalar-mac.command" download="instalar-mac.command">
+              Baixar Instalador macOS (.command)
+            </a>
+            <a class="btn-silver" href="./downloads/manifest.xml" download="manifest.xml">
+              Baixar manifest.xml (Excel Web)
+            </a>
+            <button type="button" class="btn-silver" data-print-pdf>
+              Imprimir / Salvar em PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="qr-card" aria-label="QR Code para acessar a versão online do manual">
+          <img src="./manual/qr-site.svg" alt="QR Code para abrir o manual online" width="108" height="108" />
+          <div class="qr-caption">
+            <strong>Versão Online &amp; Downloads</strong>
+            <span>professor-rafael-selvagio.github.io/openrouter-excel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Summary + Prerequisites -->
+    <section id="resumo" class="quick-grid">
+      <div class="info-card">
+        <div class="card-kicker">Resumo Rápido em 5 Passos</div>
+        <ol class="compact-steps">
+          <li>Crie uma conta gratuita em <a href="https://openrouter.ai" target="_blank"
+              rel="noreferrer">openrouter.ai</a>.</li>
+          <li>Gere uma chave em <a href="https://openrouter.ai/keys" target="_blank"
+              rel="noreferrer">openrouter.ai/keys</a> (validade recomendada: <code>1 day</code>).</li>
+          <li>Baixe e execute o instalador de 1 clique para o seu sistema (Windows ou macOS) ou use o Excel Web.</li>
+          <li>Feche e reabra o Excel, clique em <strong>Suplementos → OpenRouter AI</strong> e cole sua chave.</li>
+          <li>Digite seu pedido em português no painel lateral para criar ou editar planilhas.</li>
+        </ol>
+      </div>
+
+      <div class="info-card">
+        <div class="card-kicker">Pré-requisitos</div>
+        <ul class="compact-list">
+          <li><strong>Microsoft Excel:</strong> Microsoft 365, Excel 2021 (ou superior) ou <a
+              href="https://excel.office.com" target="_blank" rel="noreferrer">Excel na Web</a>.</li>
+          <li><strong>Internet ativa:</strong> necessária para carregar o painel e consultar os modelos de IA.</li>
+          <li><strong>Conta no OpenRouter:</strong> cadastro gratuito (suporta modelos gratuitos <code>:free</code> ou
+            créditos pré-pagos).</li>
+          <li><strong>Contas corporativas/escolares:</strong> administradores de TI do Microsoft 365 podem restringir
+            suplementos externos no Desktop e na Web; se ocorrer bloqueio, utilize uma conta Microsoft pessoal em
+            <code>excel.office.com</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <nav class="toc-box" aria-label="Sumário do manual">
+      <div class="toc-title">Sumário</div>
+      <div class="toc-grid">
+        <a class="toc-item" href="#cap-1"><span class="toc-num">01</span> Conta e Chave de API</a>
+        <a class="toc-item" href="#cap-2"><span class="toc-num">02</span> Download e Instalação</a>
+        <a class="toc-item" href="#cap-3"><span class="toc-num">03</span> Ativação no Excel</a>
+        <a class="toc-item" href="#cap-4"><span class="toc-num">04</span> Uso Prático e Painel</a>
+        <a class="toc-item" href="#cap-5"><span class="toc-num">05</span> Privacidade, Dúvidas e Remoção</a>
+      </div>
+    </nav>
+
+    <!-- Capítulo 01 -->
+    <section id="cap-1" class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-badge">CAPÍTULO 01</span>
+        <h2>Criação da Conta e Chave de API no OpenRouter</h2>
+      </div>
+
+      <ol class="proc-list">
+        <li>Acesse <a href="https://openrouter.ai" target="_blank" rel="noreferrer"><strong>openrouter.ai</strong></a> e
+          clique em <strong>Sign In</strong> no canto superior direito para criar ou acessar sua conta (você pode entrar
+          rapidamente com Google, GitHub ou e-mail).</li>
+        <li>Após entrar, acesse <a href="https://openrouter.ai/keys" target="_blank"
+            rel="noreferrer"><strong>openrouter.ai/keys</strong></a> (ou clique em <strong>Keys</strong> no menu lateral
+          esquerdo) e clique no botão <strong>+ New key</strong> (veja a <em>Figura 1</em>).</li>
+        <li>Na janela <strong>Create API key</strong> (<em>Figura 2</em>):
+          <ul>
+            <li>Em <strong>Name *</strong>, digite um nome identificador, como <code>Excel</code>.</li>
+            <li>Em <strong>Expiration *</strong>, recomendamos selecionar <strong><code>1 day</code></strong> para
+              manter a chave ativa por apenas 1 dia e evitar problemas caso esqueça a conta conectada em algum
+              computador (em computadores pessoais, você pode escolher um prazo maior se preferir).</li>
+            <li>Em <strong>Credit limit *</strong>, defina o limite desejado (ou mantenha <code>No limit</code>).</li>
+            <li>Clique em <strong>Create</strong>.</li>
+          </ul>
+        </li>
+        <li>Na tela <strong>Your new key</strong> (<em>Figura 3</em>), clique no ícone de copiar ao lado da chave
+          <code>sk-or-v1-...</code> e guarde-a em um local seguro.</li>
+      </ol>
+
+      <div class="note-red">
+        <strong>Importante:</strong> Por segurança, o OpenRouter exibe a chave completa <strong>uma única vez</strong>
+        no momento da criação. Se você fechar a janela sem copiar, será necessário gerar uma nova chave.
+      </div>
+
+      <figure class="figure figure-full">
+        <div class="figure-img-wrap">
+          <img src="./manual/01-openrouter-keys.png" width="1024" height="275" decoding="async"
+            alt="Tela Keys no painel do OpenRouter com o botão New key" data-zoom
+            data-caption="Figura 1 — Painel do OpenRouter na aba Keys, com o botão + New key no canto superior direito." />
+        </div>
+        <figcaption><span class="fig-label">Figura 1 —</span> Painel do OpenRouter na aba <strong>Keys</strong>; clique
+          em <strong>+ New key</strong> para gerar sua chave.</figcaption>
+      </figure>
+
+      <div class="figure-grid-2">
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/02-create-api-key.png" width="519" height="889" loading="lazy" decoding="async"
+              alt="Formulário Create API key preenchido com o nome Excel e validade de 1 dia" data-zoom
+              data-caption="Figura 2 — Preenchimento do nome da chave (Excel), expiração de 1 dia e limite de créditos." />
+          </div>
+          <figcaption><span class="fig-label">Figura 2 —</span> Preenchimento do nome (<code>Excel</code>), validade
+            (<code>1 day</code>) e limite antes de clicar em <strong>Create</strong>.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/03-your-new-key.png" width="520" height="456" loading="lazy" decoding="async"
+              alt="Janela Your new key exibindo a chave sk-or-v1 e botão copiar" data-zoom
+              data-caption="Figura 3 — Chave gerada (sk-or-v1-...). Clique no ícone à direita para copiar." />
+          </div>
+          <figcaption><span class="fig-label">Figura 3 —</span> Chave criada com sucesso. Copie imediatamente clicando
+            no botão ao lado de <code>sk-or-v1-...</code>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="note-silver">
+        <strong>Sobre créditos e modelos gratuitos:</strong> Você pode usar modelos gratuitos (terminados em
+        <code>:free</code>, como <code>google/gemma-4-31b-it:free</code>) sem gastar nada, ou adicionar um crédito
+        pequeno (ex.: US$ 5) em <a href="https://openrouter.ai/credits" target="_blank"
+          rel="noreferrer"><strong>openrouter.ai/credits</strong></a> para usar modelos rápidos como
+        <code>openai/gpt-4o-mini</code> e <code>anthropic/claude-haiku-5.5</code>.
+      </div>
+    </section>
+
+    <!-- Capítulo 02 -->
+    <section id="cap-2" class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-badge">CAPÍTULO 02</span>
+        <h2>Download e Instalação no Excel</h2>
+      </div>
+
+      <p style="margin-top: 0;">
+        O suplemento já está hospedado online — você <strong>não precisa instalar Node.js nem manter nenhum servidor
+          local rodando</strong>. Escolha abaixo o procedimento para o seu sistema.
+      </p>
+
+      <h3 class="sub-heading">2.1 Instalação no Windows (1 clique — sem Administrador)</h3>
+      <ol class="proc-list">
+        <li>Clique em <a href="./downloads/instalar-windows.bat"
+            download="instalar-windows.bat"><strong>Baixar instalar-windows.bat</strong></a> para salvar o instalador
+          diretamente no seu computador.</li>
+        <li>Abra a pasta <strong>Downloads</strong> e dê um <strong>duplo clique</strong> em
+          <code>instalar-windows.bat</code> (<em>Figura 4</em>).</li>
+        <li>Se aparecer o <strong>Aviso de Segurança</strong> do Windows (<em>Figura 5</em>), clique em
+          <strong>Executar</strong> (não é necessário privilégio de Administrador nem compartilhamento de pasta).</li>
+        <li>Uma janela preta abrirá e exibirá <strong>Instalacao concluida com sucesso!</strong> (<em>Figura 6</em>).
+          Pressione qualquer tecla para fechar.</li>
+      </ol>
+
+      <div class="figure-grid-2">
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/06-downloads-bat.png" width="851" height="597" loading="lazy" decoding="async"
+              alt="Arquivo instalar-windows.bat na pasta Downloads" data-zoom
+              data-caption="Figura 4 — Arquivo instalar-windows.bat pronto na pasta Downloads." />
+          </div>
+          <figcaption><span class="fig-label">Figura 4 —</span> Localize <code>instalar-windows.bat</code> em
+            <strong>Downloads</strong> e dê um duplo clique.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/07-aviso-seguranca.png" width="678" height="555" loading="lazy" decoding="async"
+              alt="Aviso de Segurança do Windows com o botão Executar" data-zoom
+              data-caption="Figura 5 — Aviso de Segurança do Windows. Clique em Executar para prosseguir." />
+          </div>
+          <figcaption><span class="fig-label">Figura 5 —</span> No Aviso de Segurança, clique em
+            <strong>Executar</strong>.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="figure figure-full" style="margin-top: 16px;">
+        <div class="figure-img-wrap">
+          <img src="./manual/08-terminal-instalado.jpg" width="1024" height="630" loading="lazy" decoding="async"
+            alt="Prompt de comando exibindo Instalacao concluida com sucesso" data-zoom
+            data-caption="Figura 6 — Confirmação de instalação concluída com sucesso no terminal do Windows." />
+        </div>
+        <figcaption><span class="fig-label">Figura 6 —</span> Confirmação de instalação concluída com sucesso. Pressione
+          qualquer tecla para fechar a janela.</figcaption>
+      </figure>
+
+      <div class="alt-grid">
+        <div class="alt-box">
+          <h3>2.2 Instalação no macOS</h3>
+          <ol class="proc-list" style="margin-bottom: 6px;">
+            <li><strong>Opção automática:</strong> baixe <a href="./downloads/instalar-mac.command"
+                download="instalar-mac.command"><strong>instalar-mac.command</strong></a> e execute-o (se o macOS
+              bloquear, clique com o botão direito → <strong>Abrir</strong>).</li>
+            <li><strong>Opção manual pelo Finder:</strong> baixe o <a href="./downloads/manifest.xml"
+                download="manifest.xml"><strong>manifest.xml</strong></a>, pressione <code>Cmd + Shift + G</code> no
+              Finder e acesse:
+              <code>~/Library/Containers/com.microsoft.Excel/Data/Documents/</code>
+              <button type="button" class="copy-btn no-print"
+                data-copy="~/Library/Containers/com.microsoft.Excel/Data/Documents/" style="margin-top:6px;">Copiar
+                caminho</button>
+            </li>
+            <li>Crie a pasta <code>wef</code> (se não existir) e copie o <code>manifest.xml</code> para dentro dela.
+            </li>
+            <li>Feche o Excel por completo com <strong><code>Cmd + Q</code></strong> e abra novamente.</li>
+          </ol>
+        </div>
+        <div class="alt-box">
+          <h3>2.3 Instalação no Excel Web</h3>
+          <ol class="proc-list" style="margin-bottom: 6px;">
+            <li>Baixe o arquivo <a href="./downloads/manifest.xml"
+                download="manifest.xml"><strong>manifest.xml</strong></a>.</li>
+            <li>Abra sua planilha em <a href="https://excel.office.com" target="_blank"
+                rel="noreferrer"><strong>excel.office.com</strong></a>.</li>
+            <li>Vá em <strong>Página Inicial → Suplementos → Mais Suplementos</strong>.</li>
+            <li>Em <strong>Meus Suplementos</strong>, clique em <strong>Carregar Meu Suplemento</strong> e envie o
+              <code>manifest.xml</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 03 -->
+    <section id="cap-3" class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-badge">CAPÍTULO 03</span>
+        <h2>Ativação e Conexão Inicial no Excel</h2>
+      </div>
+
+      <ol class="proc-list">
+        <li><strong>Feche e abra novamente</strong> o Microsoft Excel para carregar o novo suplemento.</li>
+        <li>Na aba <strong>Página Inicial</strong>, clique em <strong>Suplementos</strong> (canto direito) e selecione
+          <strong>OpenRouter AI</strong> na seção <strong>Suplementos do Desenvolvedor</strong> (<em>Figura 7</em>). Nas
+          próximas vezes, o botão <strong>OpenRouter AI</strong> também ficará disponível diretamente na faixa de
+          opções.</li>
+        <li>Na primeira abertura, o painel lateral exibirá a tela <strong>Conectar ao OpenRouter</strong> (<em>Figura
+            8</em>).</li>
+        <li>Cole sua chave <code>sk-or-v1-...</code> no campo <strong>Chave de API (API Key)</strong>, escolha o
+          <strong>Modelo padrão</strong> (ex.: <code>GPT-4o Mini</code>) e clique em <strong>Validar e
+            Continuar</strong> (<em>Figura 9</em>).</li>
+        <li>Se o Windows/Edge exibir a janela <strong>Salvar sua senha</strong> (<em>Figura 10</em>), clique em
+          <strong>Agora não</strong> — sua chave já fica salva localmente pelo próprio suplemento.</li>
+      </ol>
+
+      <div class="figure-grid-2">
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/09-excel-suplementos.png" width="579" height="663" loading="lazy" decoding="async"
+              alt="Menu Suplementos no Excel exibindo OpenRouter AI em Suplementos do Desenvolvedor" data-zoom
+              data-caption="Figura 7 — Botão Suplementos na faixa de opções exibindo OpenRouter AI." />
+          </div>
+          <figcaption><span class="fig-label">Figura 7 —</span> Clique em <strong>Suplementos</strong> e selecione
+            <strong>OpenRouter AI</strong> em <em>Suplementos do Desenvolvedor</em>.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/10-conectar-openrouter.png" width="552" height="961" loading="lazy" decoding="async"
+              alt="Painel lateral Conectar ao OpenRouter no Excel" data-zoom
+              data-caption="Figura 8 — Tela inicial do painel solicitando a chave de API do OpenRouter." />
+          </div>
+          <figcaption><span class="fig-label">Figura 8 —</span> Tela de primeira abertura do painel <strong>OpenRouter
+              AI</strong>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="figure-grid-2" style="margin-top: 16px;">
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/11-colar-chave.png" width="532" height="957" loading="lazy" decoding="async"
+              alt="Chave de API colada e botão Validar e Continuar" data-zoom
+              data-caption="Figura 9 — Cole sua chave sk-or-v1-... e clique em Validar e Continuar." />
+          </div>
+          <figcaption><span class="fig-label">Figura 9 —</span> Chave colada no campo de API Key; clique em
+            <strong>Validar e Continuar</strong>.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/12-salvar-senha.png" width="547" height="956" loading="lazy" decoding="async"
+              alt="Pop-up Salvar sua senha do navegador no Excel" data-zoom
+              data-caption="Figura 10 — Pop-up Salvar sua senha: basta clicar em Agora não." />
+          </div>
+          <figcaption><span class="fig-label">Figura 10 —</span> Se aparecer o aviso <strong>Salvar sua senha</strong>,
+            clique em <strong>Agora não</strong>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Capítulo 04 -->
+    <section id="cap-4" class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-badge">CAPÍTULO 04</span>
+        <h2>Uso Prático, Controles do Painel e Modelos</h2>
+      </div>
+
+      <div class="note-red" style="margin-top: 0;">
+        <strong>Aviso sobre Desfazer (<code>Ctrl + Z</code>):</strong> Alterações realizadas automaticamente por
+        suplementos do Excel via Office.js podem limpar a pilha de desfazer e <strong>não ser revertidas com
+          <code>Ctrl + Z</code></strong> (<code>Cmd + Z</code> no Mac). Salve sempre uma cópia da planilha antes de
+        solicitar modificações extensas em dados existentes.
+      </div>
+
+      <ol class="proc-list">
+        <li>Com o chat conectado, o painel exibe o modelo ativo (<code>gpt-4o-mini</code>), a aba atual e a seleção
+          (<code>Aba: Planilha1 • Seleção: A1</code>), além de sugestões rápidas clicáveis (<em>Figura 11</em>).</li>
+        <li>Digite o que deseja fazer em português — por exemplo: <em>"Crie uma tabela com o nome e siglas dos estados
+            do Brasil"</em> — e clique em <strong>Enviar</strong> (ou pressione <code>Enter</code>).</li>
+        <li>O assistente mostrará <em>"Pensando e operando no Excel..."</em> enquanto executa os comandos diretamente na
+          planilha (<em>Figura 12</em>).</li>
+        <li>Ao finalizar, a tabela é criada, nomeada (<code>Tabela_Estados_Brasil</code>) e formatada automaticamente no
+          intervalo <code>A1:B27</code>, com o resumo das ações exibido no chat (<em>Figura 13</em>).</li>
+      </ol>
+
+      <div class="figure-grid-2">
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/13-chat-pronto.png" width="567" height="968" loading="lazy" decoding="async"
+              alt="Painel OpenRouter AI pronto para receber comandos" data-zoom
+              data-caption="Figura 11 — Painel conectado com sugestões rápidas e campo de prompt." />
+          </div>
+          <figcaption><span class="fig-label">Figura 11 —</span> Chat conectado. Digite seu pedido na caixa inferior e
+            clique em <strong>Enviar</strong>.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/14-pensando-operando.png" width="552" height="966" loading="lazy" decoding="async"
+              alt="Assistente pensando e operando no Excel" data-zoom
+              data-caption="Figura 12 — Assistente processando a solicitação e operando no Excel." />
+          </div>
+          <figcaption><span class="fig-label">Figura 12 —</span> Durante a execução, o painel informa o progresso em
+            tempo real.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="figure figure-full" style="margin-top: 16px;">
+        <div class="figure-img-wrap">
+          <img src="./manual/15-resultado-excel.jpg" width="1024" height="536" loading="lazy" decoding="async"
+            alt="Tabela dos estados do Brasil criada e formatada no Excel pelo OpenRouter AI" data-zoom
+            data-caption="Figura 13 — Resultado final: Tabela_Estados_Brasil criada e formatada em A1:B27." />
+        </div>
+        <figcaption><span class="fig-label">Figura 13 —</span> Resultado final no Excel: tabela criada, nomeada e
+          formatada automaticamente em <code>A1:B27</code>.</figcaption>
+      </figure>
+
+      <h3 class="sub-heading">Conhecendo o Painel (Informações e Controles)</h3>
+      <ul class="proc-list">
+        <li><strong>Modelo ativo (abaixo de OpenRouter AI):</strong> indica qual modelo está respondendo às suas
+          solicitações no momento.</li>
+        <li><strong>Botão Limpar:</strong> limpa o histórico de mensagens do chat lateral para iniciar um novo assunto
+          (não apaga os dados já gravados nas células da planilha).</li>
+        <li><strong>Botão Config:</strong> abre a janela de configurações para trocar de modelo, alterar ou desconectar
+          sua chave de API (<em>Figura 14</em>).</li>
+        <li><strong>Barra de contexto (<code>Aba • Seleção</code>) e Atualizar:</strong> exibe a aba ativa e o intervalo
+          selecionado; clique em <strong>Atualizar</strong> para sincronizar o indicador visual caso tenha mudado de
+          célula (a IA sempre consulta a seleção real no momento do envio).</li>
+        <li><strong>Ícone <code>i</code> (Informações de Segurança do Excel):</strong> ícone nativo exibido pelo próprio
+          Microsoft Excel no canto superior direito de suplementos Web com detalhes do manifesto carregado.</li>
+      </ul>
+
+      <h3 class="sub-heading">Configurações: Escolher Modelo e Excluir a Chave</h3>
+      <ol class="proc-list">
+        <li>Clique no botão <strong>Config</strong> no canto superior direito do painel lateral (<em>Figura 14</em>).
+        </li>
+        <li>Abra a lista <strong>Modelo do OpenRouter</strong> para escolher outro modelo sugerido — ou selecione
+          <em>Outro modelo (digitar ID)...</em> para informar qualquer modelo com suporte a ferramentas (<em>tools</em>)
+          listado em <a href="https://openrouter.ai/models" target="_blank"
+            rel="noreferrer"><strong>openrouter.ai/models</strong></a> — e clique em <strong>Salvar alterações</strong>
+          (<em>Figura 15</em>).</li>
+        <li>Para <strong>excluir/desconectar</strong> sua chave de API deste computador (indispensável ao encerrar aulas
+          ou uso em computadores compartilhados), clique no botão vermelho <strong>Desconectar chave</strong>
+          (<em>Figura 16</em>).</li>
+      </ol>
+
+      <div class="figure-grid-3">
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/16-botao-config.png" width="375" height="490" loading="lazy" decoding="async"
+              alt="Botão Config e ícone de informações no topo do painel OpenRouter AI" data-zoom
+              data-caption="Figura 14 — Topo do painel: botão Limpar, botão Config e ícone i de informações do Excel." />
+          </div>
+          <figcaption><span class="fig-label">Figura 14 —</span> Botões <strong>Limpar</strong>, <strong>Config</strong>
+            e ícone <code>i</code> no topo do painel.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/17-escolher-modelo.png" width="341" height="365" loading="lazy" decoding="async"
+              alt="Menu suspenso para escolher o modelo do OpenRouter" data-zoom
+              data-caption="Figura 15 — Seletor de modelos do OpenRouter dentro de Configurações." />
+          </div>
+          <figcaption><span class="fig-label">Figura 15 —</span> Escolha outro modelo na lista ou digite um ID
+            personalizado.</figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="figure-img-wrap">
+            <img src="./manual/18-desconectar-chave.png" width="346" height="332" loading="lazy" decoding="async"
+              alt="Botão Salvar alterações e botão Desconectar chave" data-zoom
+              data-caption="Figura 16 — Clique em Salvar alterações ou em Desconectar chave para excluir a chave deste computador." />
+          </div>
+          <figcaption><span class="fig-label">Figura 16 —</span> Clique em <strong>Salvar alterações</strong> ou em
+            <strong>Desconectar chave</strong> para remover a chave.</figcaption>
+        </figure>
+      </div>
+
+      <table class="manual-table">
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>ID no OpenRouter</th>
+            <th>Indicação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GPT-4o Mini</strong></td>
+            <td><code>openai/gpt-4o-mini</code></td>
+            <td>Padrão recomendado: rápido, estável em fórmulas e muito econômico.</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Haiku 5.5</strong></td>
+            <td><code>anthropic/claude-haiku-5.5</code></td>
+            <td>Respostas ultra ágeis e baixíssimo custo por comando.</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Sonnet 5.5</strong></td>
+            <td><code>anthropic/claude-sonnet-5.5</code></td>
+            <td>Análises complexas, modelagem financeira e múltiplas etapas.</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 4 Hydrogen</strong></td>
+            <td><code>google/gemini-4-hydrogen</code></td>
+            <td>Ótimo desempenho em organização e formatação de tabelas grandes.</td>
+          </tr>
+          <tr>
+            <td><strong>DeepSeek V3</strong></td>
+            <td><code>deepseek/deepseek-chat-v3-0324</code></td>
+            <td>Excelente relação custo-benefício para geração de dados e cálculos.</td>
+          </tr>
+          <tr>
+            <td><strong>Gemma 4 31B (Gratuito)</strong></td>
+            <td><code>google/gemma-4-31b-it:free</code></td>
+            <td>Opção gratuita (<code>:free</code>) com suporte a ferramentas para testes sem saldo.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-heading">Exemplos de prompts prontos para copiar</h3>
+      <div class="prompts-grid">
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-label">Criar planilha</div>
+            <p class="prompt-text">Crie uma tabela de orçamento mensal em A1 com Categoria, Previsto, Realizado,
+              Diferença (fórmula) e uma linha de Total no final.</p>
+          </div>
+          <button type="button" class="copy-btn no-print"
+            data-copy="Crie uma tabela de orçamento mensal em A1 com Categoria, Previsto, Realizado, Diferença (fórmula) e uma linha de Total no final.">Copiar
+            prompt</button>
+        </div>
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-label">Analisar seleção</div>
+            <p class="prompt-text">Analise os dados que selecionei e me dê um resumo com total, média, maior valor,
+              menor valor e principais destaques.</p>
+          </div>
+          <button type="button" class="copy-btn no-print"
+            data-copy="Analise os dados que selecionei e me dê um resumo com total, média, maior valor, menor valor e principais destaques.">Copiar
+            prompt</button>
+        </div>
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-label">Formatar em R$</div>
+            <p class="prompt-text">Formate a tabela selecionada com cabeçalho escuro, texto branco em negrito, valores
+              em R$ e ajuste automático da largura das colunas.</p>
+          </div>
+          <button type="button" class="copy-btn no-print"
+            data-copy="Formate a tabela selecionada com cabeçalho escuro, texto branco em negrito, valores em R$ e ajuste automático da largura das colunas.">Copiar
+            prompt</button>
+        </div>
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-label">Gerar gráfico</div>
+            <p class="prompt-text">Crie um gráfico de colunas a partir dos dados selecionados com o título "Resumo por
+              Categoria".</p>
+          </div>
+          <button type="button" class="copy-btn no-print"
+            data-copy='Crie um gráfico de colunas a partir dos dados selecionados com o título "Resumo por Categoria".'>Copiar
+            prompt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 05 -->
+    <section id="cap-5" class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-badge">CAPÍTULO 05</span>
+        <h2>Privacidade (LGPD), Solução de Problemas e Desinstalação</h2>
+      </div>
+
+      <div class="note-red" style="margin-top: 0;">
+        <strong>Privacidade e LGPD:</strong> Este suplemento não possui servidor próprio — sua chave de API fica salva
+        apenas localmente (<code>localStorage</code>) no seu computador. Contudo, ao fazer um pedido, o texto enviado e
+        os intervalos da planilha consultados pela IA são transmitidos ao <strong>OpenRouter</strong> e ao
+        <strong>provedor do modelo selecionado</strong> (OpenAI, Anthropic, Google, DeepSeek etc.) para gerar a
+        resposta. <strong>Não utilize o assistente com dados pessoais sensíveis (CPF, RG, salários nominais, prontuários)
+          ou informações sigilosas sem autorização.</strong>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Apareceu erro de chave inválida ou expirada (HTTP 401) no dia seguinte</h3>
+          <p>Se você configurou a validade recomendada de <code>1 day</code> ao criar a chave no Capítulo 01, ela expira
+            automaticamente após 24 horas. Basta acessar <a href="https://openrouter.ai/keys" target="_blank"
+              rel="noreferrer"><strong>openrouter.ai/keys</strong></a>, clicar em <strong>+ New key</strong>, copiar a
+            nova chave e, no Excel, abrir <strong>Config</strong> → colar a nova chave → <strong>Salvar
+              alterações</strong>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>O instalador do Windows abriu como texto no Bloco de Notas</h3>
+          <p>Baixe sempre pelo botão deste manual (<a href="./downloads/instalar-windows.bat"
+              download="instalar-windows.bat"><strong>instalar-windows.bat</strong></a>), que entrega o arquivo com a
+            extensão correta. Caso tenha baixado de outra fonte e o nome tenha ficado
+            <code>instalar-windows.bat.txt</code>, renomeie o arquivo removendo o <code>.txt</code> final.</p>
+        </div>
+        <div class="faq-item">
+          <h3>As políticas da empresa bloqueiam edição de registro ou suplementos externos</h3>
+          <p>Se o registro do Windows estiver bloqueado, utilize a opção <strong>Excel Web</strong> (Seção 2.3) em
+            <code>excel.office.com</code>. Caso a conta Microsoft 365 corporativa também bloqueie suplementos na Web,
+            solicite liberação do manifesto ao setor de TI ou utilize uma conta Microsoft pessoal para estudos.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Como desinstalar o suplemento?</h3>
+          <p><strong>No Windows:</strong> baixe e execute <a href="./downloads/desinstalar-windows.bat"
+              download="desinstalar-windows.bat"><strong>desinstalar-windows.bat</strong></a> e reinicie o Excel.
+            <strong>No macOS:</strong> remova o arquivo <code>manifest.xml</code> (ou
+            <code>openrouter-excel-manifest.xml</code>) da pasta
+            <code>~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/</code> e feche o Excel com
+            <code>Cmd + Q</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>
+        <p class="credits-title">Rafael de Sena Selvagio</p>
+        <p class="credits-sub">
+          SENAI-SP - São Carlos - Faculdade de Tecnologia e Escola SENAI Antonio Adolpho Lobbe | CFP 6.01
+        </p>
+        <p class="disclaimer-text">
+          Projeto educacional independente de código aberto, sem vínculo oficial com OpenRouter, Inc. ou Microsoft
+          Corporation.
+        </p>
+      </div>
+      <a class="footer-link no-print" href="https://github.com/professor-rafael-selvagio/openrouter-excel"
+        target="_blank" rel="noreferrer">
+        Repositório no GitHub →
+      </a>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox no-print" role="dialog" aria-modal="true" aria-label="Visualizar imagem ampliada">
+    <div class="lightbox-content">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button type="button" id="lightbox-close" class="lightbox-close">Fechar (Esc)</button>
+      </div>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script type="module" src="/src/guide.ts"></script>
+</body>
+
 </html>

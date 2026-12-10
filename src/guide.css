@@ -189,8 +189,94 @@ code {
 .manual-cover p {
   margin: 0 0 22px;
   color: var(--silver-300);
-  max-width: 760px;
+  max-width: 720px;
   font-size: 15.5px;
+}
+
+.cover-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.qr-card {
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--silver-300);
+  border-radius: 10px;
+  padding: 12px;
+  width: 154px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.qr-card img {
+  width: 108px;
+  height: 108px;
+  display: block;
+}
+
+.qr-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.qr-caption strong {
+  font-size: 11px;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.qr-caption span {
+  font-size: 9.5px;
+  color: var(--silver-900);
+  word-break: break-all;
+}
+
+/* Quick Summary + Prerequisites */
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.info-card {
+  background: var(--white);
+  border: 1px solid var(--silver-300);
+  border-top: 3px solid var(--red);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+
+.compact-steps,
+.compact-list {
+  margin: 0;
+  padding-left: 19px;
+  font-size: 13.5px;
+  color: var(--charcoal);
+}
+
+.compact-steps li,
+.compact-list li {
+  margin-bottom: 6px;
 }
 
 .cover-actions {
@@ -584,6 +670,12 @@ code {
   color: var(--silver-300);
 }
 
+.disclaimer-text {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--silver-500);
+}
+
 .footer-link {
   color: var(--white);
   background: var(--red);
@@ -659,12 +751,17 @@ code {
   .nav-links {
     display: none;
   }
+  .cover-grid,
+  .quick-grid,
   .toc-grid,
   .figure-grid-2,
   .figure-grid-3,
   .alt-grid,
   .prompts-grid {
     grid-template-columns: 1fr;
+  }
+  .qr-card {
+    display: none;
   }
   .manual-cover {
     padding: 22px;
@@ -707,12 +804,18 @@ code {
   }
 
   .toc-box,
+  .info-card,
   .chapter,
   .figure,
   .prompt-card,
   .faq-item,
   .site-footer {
     box-shadow: none;
+  }
+
+  .quick-grid {
+    break-inside: avoid;
+    margin-bottom: 14px;
   }
 
   .chapter {
