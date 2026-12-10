@@ -27,7 +27,14 @@ npm run install:excel
 
 ## Instalação no Excel (Windows)
 
-No Windows, basta adicionar o arquivo `manifest.xml` através de um **Catálogo de Suplementos Confiáveis** (pasta compartilhada local):
+### Opção rápida (1 clique)
+
+1. Baixe o instalador [`instalar-windows.bat`](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/scripts/instalar-windows.bat).
+2. Dê um **duplo clique** no arquivo `instalar-windows.bat` (aceite a solicitação de Administrador quando o Windows pedir para criar o compartilhamento local da pasta).
+3. Feche e abra novamente o **Microsoft Excel**.
+4. Vá em **Página Inicial → Suplementos → Mais Suplementos** (ou **Inserir → Meus Suplementos**) → aba **Pasta Compartilhada** → selecione **OpenRouter AI** → **Adicionar**.
+
+### Instalação manual (alternativa)
 
 1. **Baixe o `manifest.xml`**:
    - Baixe apenas o arquivo [`manifest.xml`](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/manifest.xml) e salve em uma pasta dedicada, por exemplo `C:\ExcelAddins\manifest.xml`.
@@ -75,4 +82,4 @@ Você pode trocar a chave ou o modelo a qualquer momento clicando em **Config** 
 ## Desinstalação
 
 - **macOS**: execute `npm run uninstall:excel` (ou apague o `manifest.xml` da pasta `~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/`).
-- **Windows**: remova o caminho da pasta em **Arquivo → Opções → Central de Confiabilidade → Catálogos de Suplementos Confiáveis** e reinicie o Excel.
+- **Windows**: execute `scripts/desinstalar-windows.bat` (ou remova o caminho da pasta em **Arquivo → Opções → Central de Confiabilidade → Catálogos de Suplementos Confiáveis**) e reinicie o Excel.
