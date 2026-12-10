@@ -7,7 +7,7 @@ import type {
 } from '../types';
 
 const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
-const MAX_TOOL_ROUNDS = 10;
+const MAX_TOOL_ROUNDS = 20;
 
 export interface KeyValidationResult {
   valid: boolean;
