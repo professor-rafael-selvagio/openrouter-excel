@@ -2,9 +2,33 @@
 
 Suplemento moderno para Microsoft Excel (Office.js) conectado ao **OpenRouter**, permitindo usar modelos como GPT-4o, Claude Sonnet, Gemini e DeepSeek diretamente em um painel lateral para ler, criar, editar, formatar e gerar gráficos na sua planilha.
 
-Hospedado em: `https://professor-rafael-selvagio.github.io/openrouter-excel`
+- **Guia passo a passo completo (com opção de Salvar em PDF)**: https://professor-rafael-selvagio.github.io/openrouter-excel/
 
 > Como o suplemento já está hospedado online no GitHub Pages, você **não precisa instalar Node.js nem rodar nenhum servidor local** (`npm run dev`) para usá-lo no Excel.
+
+---
+
+## Instalação no Excel (Windows)
+
+### Opção rápida (1 clique — sem precisar de Administrador ou compartilhamento)
+
+1. Baixe o instalador [`scripts/instalar-windows.bat`](./scripts/instalar-windows.bat) (clique em **Download raw file** no GitHub, ou clique com o botão direito em [**link direto**](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/scripts/instalar-windows.bat) → **Salvar link como...**).
+2. Dê um **duplo clique** no arquivo `instalar-windows.bat` (não precisa de permissão de Administrador nem compartilhamento de pasta — ele salva o `manifest.xml` em `%LOCALAPPDATA%\OpenRouterExcel` e registra diretamente em `HKCU\Software\Microsoft\Office\16.0\WEF\Developer`).
+3. Feche e abra novamente o **Microsoft Excel**.
+4. Clique no botão **OpenRouter AI** na aba **Página Inicial** — ou vá em **Página Inicial → Suplementos → Mais Suplementos → Meus Suplementos → Suplementos do Desenvolvedor → OpenRouter AI**.
+
+### Instalação manual (sem compartilhamento de pasta)
+
+1. Baixe o [`manifest.xml`](./manifest.xml) ([link direto](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/manifest.xml)) e salve em `%LOCALAPPDATA%\OpenRouterExcel\manifest.xml`.
+2. No Prompt de Comando (`cmd`), execute:
+
+```cmd
+reg add "HKCU\Software\Microsoft\Office\16.0\WEF\Developer" /v "f4e2a8c1-7b3d-4e9a-9c5f-2d8a1b4e6f03" /t REG_SZ /d "%LOCALAPPDATA%\OpenRouterExcel\manifest.xml" /f
+```
+
+3. Feche e abra novamente o **Microsoft Excel** e abra o suplemento em **Página Inicial → OpenRouter AI**.
+
+*(Se as políticas da empresa bloquearem edição no Registro, use a opção **Excel Web** abaixo.)*
 
 ---
 
@@ -25,37 +49,9 @@ npm run install:excel
 
 ---
 
-## Instalação no Excel (Windows)
-
-### Opção rápida (1 clique — sem precisar de Administrador ou compartilhamento)
-
-1. Baixe o instalador [`instalar-windows.bat`](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/scripts/instalar-windows.bat).
-2. Dê um **duplo clique** no arquivo `instalar-windows.bat` (não precisa de permissão de Administrador nem compartilhamento de pasta — ele registra diretamente em `HKCU\Software\Microsoft\Office\16.0\WEF\Developer`).
-3. Feche e abra novamente o **Microsoft Excel**.
-4. Clique no botão **OpenRouter AI** na aba **Página Inicial** — ou vá em **Página Inicial → Suplementos → Mais Suplementos → Meus Suplementos → Suplementos do Desenvolvedor → OpenRouter AI**.
-
-### Instalação manual (alternativa)
-
-1. **Baixe o `manifest.xml`**:
-   - Baixe apenas o arquivo [`manifest.xml`](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/manifest.xml) e salve em uma pasta dedicada, por exemplo `C:\ExcelAddins\manifest.xml`.
-2. **Compartilhe a pasta**:
-   - Clique com o botão direito na pasta `C:\ExcelAddins` → **Propriedades** → aba **Compartilhamento** → **Compartilhar...**
-   - Selecione seu usuário, clique em **Compartilhar** e copie o caminho de rede exibido (exemplo: `\\SEU-PC\ExcelAddins`).
-3. **Adicione o catálogo no Excel**:
-   - Abra o Excel e vá em **Arquivo → Opções → Central de Confiabilidade → Configurações da Central de Confiabilidade...**
-   - Clique em **Catálogos de Suplementos Confiáveis**.
-   - Em **URL do Catálogo**, cole o caminho de rede (`\\SEU-PC\ExcelAddins`) e clique em **Adicionar catálogo**.
-   - Marque a caixa **Mostrar no Menu** na linha adicionada e clique em **OK** (duas vezes).
-4. **Reinicie e abra o suplemento**:
-   - Feche o Excel completamente e abra novamente.
-   - Vá em **Página Inicial → Suplementos → Mais Suplementos** (ou **Inserir → Meus Suplementos**).
-   - Clique na aba **Pasta Compartilhada**, selecione **OpenRouter AI** e clique em **Adicionar**.
-
----
-
 ## Instalação no Excel Web (qualquer sistema)
 
-1. Baixe o arquivo [`manifest.xml`](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/manifest.xml).
+1. Baixe o arquivo [`manifest.xml`](./manifest.xml) ([link direto](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/manifest.xml)).
 2. Abra uma planilha no [Excel na Web](https://excel.office.com).
 3. Vá em **Página Inicial → Suplementos → Mais Suplementos → Meus Suplementos → Carregar Meu Suplemento**.
 4. Selecione o arquivo `manifest.xml` e clique em **Carregar**.
@@ -81,5 +77,9 @@ Você pode trocar a chave ou o modelo a qualquer momento clicando em **Config** 
 
 ## Desinstalação
 
+- **Windows**: baixe e execute [`scripts/desinstalar-windows.bat`](./scripts/desinstalar-windows.bat) ([link direto](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/scripts/desinstalar-windows.bat)) — ou remova o valor `f4e2a8c1-7b3d-4e9a-9c5f-2d8a1b4e6f03` de `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` e reinicie o Excel.
 - **macOS**: execute `npm run uninstall:excel` (ou apague o `manifest.xml` da pasta `~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/`).
-- **Windows**: execute `scripts/desinstalar-windows.bat` (ou remova o caminho da pasta em **Arquivo → Opções → Central de Confiabilidade → Catálogos de Suplementos Confiáveis**) e reinicie o Excel.
+
+---
+
+**Créditos:** Professor Rafael Selvagio
