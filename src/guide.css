@@ -376,6 +376,14 @@ code {
   align-items: start;
 }
 
+.figure-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 16px 0;
+  align-items: start;
+}
+
 .figure {
   margin: 16px 0;
   border: 1px solid var(--silver-300);
@@ -385,7 +393,8 @@ code {
   box-shadow: var(--shadow-sm);
 }
 
-.figure-grid-2 .figure {
+.figure-grid-2 .figure,
+.figure-grid-3 .figure {
   margin: 0;
 }
 
@@ -652,6 +661,7 @@ code {
   }
   .toc-grid,
   .figure-grid-2,
+  .figure-grid-3,
   .alt-grid,
   .prompts-grid {
     grid-template-columns: 1fr;
@@ -712,6 +722,7 @@ code {
 
   .figure,
   .figure-grid-2,
+  .figure-grid-3,
   .alt-grid,
   .prompt-card,
   .faq-item,

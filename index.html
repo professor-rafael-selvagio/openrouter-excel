@@ -35,7 +35,7 @@
           <span class="meta-pill meta-pill-red">Manual do Usuário</span>
           <span class="meta-pill">Edição 1.0</span>
           <span class="meta-pill">Windows • macOS • Excel Web</span>
-          <span class="meta-pill">Professor Rafael Selvagio</span>
+          <span class="meta-pill">Rafael de Sena Selvagio • SENAI-SP</span>
         </div>
         <h1>OpenRouter AI para Microsoft Excel</h1>
         <p>
@@ -87,7 +87,8 @@
           <li>Na janela <strong>Create API key</strong> (<em>Figura 2</em>):
             <ul>
               <li>Em <strong>Name *</strong>, digite um nome identificador, como <code>Excel</code>.</li>
-              <li>Em <strong>Expiration *</strong> e <strong>Credit limit *</strong>, defina o prazo e o limite desejados (ou mantenha <code>No limit</code>).</li>
+              <li>Em <strong>Expiration *</strong>, recomendamos selecionar <strong><code>1 day</code></strong> para manter a chave ativa por apenas 1 dia e evitar problemas caso esqueça a conta conectada em algum computador (em computadores pessoais, você pode escolher um prazo maior se preferir).</li>
+              <li>Em <strong>Credit limit *</strong>, defina o limite desejado (ou mantenha <code>No limit</code>).</li>
               <li>Clique em <strong>Create</strong>.</li>
             </ul>
           </li>
@@ -407,10 +408,51 @@
           </div>
         </div>
 
-        <h3 class="sub-heading">Troca de modelo (botão Config)</h3>
-        <p style="margin-top: 0;">
-          Clique em <strong>Config</strong> no topo do painel para trocar sua chave de API ou alternar entre modelos do OpenRouter (inclusive digitando qualquer ID customizado, como modelos <code>:free</code>):
-        </p>
+        <h3 class="sub-heading">Configurações: Informações, Escolher Modelo e Excluir a Chave</h3>
+        <ol class="proc-list">
+          <li>Clique no botão <strong>Config</strong> no canto superior direito do painel lateral para abrir as configurações do suplemento (<em>Figura 16</em>).</li>
+          <li>Na janela <strong>Configurações</strong>, você pode visualizar ou editar sua chave de API, abrir a lista <strong>Modelo do OpenRouter</strong> para escolher outro modelo (ou selecionar <em>Outro modelo (digitar ID)...</em> para digitar qualquer ID do catálogo, inclusive modelos <code>:free</code>) e clicar em <strong>Salvar alterações</strong> (<em>Figura 17</em>).</li>
+          <li>Para <strong>excluir/desconectar</strong> sua chave de API deste computador (altamente recomendado ao encerrar o uso em computadores de laboratório ou compartilhados), clique no botão vermelho <strong>Desconectar chave</strong> (<em>Figura 18</em>).</li>
+        </ol>
+
+        <div class="figure-grid-3">
+          <figure class="figure">
+            <div class="figure-img-wrap">
+              <img
+                src="./manual/16-botao-config.png"
+                alt="Botão Config no topo do painel OpenRouter AI"
+                data-zoom
+                data-caption="Figura 16 — Clique em Config no canto superior direito do painel para abrir as opções."
+              />
+            </div>
+            <figcaption><span class="fig-label">Figura 16 —</span> Clique em <strong>Config</strong> no topo do painel lateral.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <div class="figure-img-wrap">
+              <img
+                src="./manual/17-escolher-modelo.png"
+                alt="Menu suspenso para escolher o modelo do OpenRouter"
+                data-zoom
+                data-caption="Figura 17 — Seletor de modelos do OpenRouter dentro de Configurações."
+              />
+            </div>
+            <figcaption><span class="fig-label">Figura 17 —</span> Escolha outro modelo na lista ou digite um ID personalizado.</figcaption>
+          </figure>
+
+          <figure class="figure">
+            <div class="figure-img-wrap">
+              <img
+                src="./manual/18-desconectar-chave.png"
+                alt="Botão Salvar alterações e botão Desconectar chave"
+                data-zoom
+                data-caption="Figura 18 — Clique em Salvar alterações ou em Desconectar chave para excluir a chave deste computador."
+              />
+            </div>
+            <figcaption><span class="fig-label">Figura 18 —</span> Clique em <strong>Salvar alterações</strong> ou em <strong>Desconectar chave</strong> para remover a chave.</figcaption>
+          </figure>
+        </div>
+
         <table class="manual-table">
           <thead>
             <tr>
@@ -471,12 +513,12 @@
         </div>
       </section>
 
-      <!-- Footer Credits -->
+      <!-- Footer -->
       <footer class="site-footer">
         <div>
-          <p class="credits-title">Créditos: Professor Rafael Selvagio</p>
+          <p class="credits-title">Rafael de Sena Selvagio</p>
           <p class="credits-sub">
-            OpenRouter AI para Excel — Manual do Usuário e Suplemento Office.js.
+            SENAI-SP - São Carlos - Faculdade de Tecnologia e Escola SENAI Antonio Adolpho Lobbe | CFP 6.01 - Antonio A. Lobbe
           </p>
         </div>
         <a
