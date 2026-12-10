@@ -27,12 +27,12 @@ npm run install:excel
 
 ## Instalação no Excel (Windows)
 
-### Opção rápida (1 clique)
+### Opção rápida (1 clique — sem precisar de Administrador ou compartilhamento)
 
 1. Baixe o instalador [`instalar-windows.bat`](https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/scripts/instalar-windows.bat).
-2. Dê um **duplo clique** no arquivo `instalar-windows.bat` (aceite a solicitação de Administrador quando o Windows pedir para criar o compartilhamento local da pasta).
+2. Dê um **duplo clique** no arquivo `instalar-windows.bat` (não precisa de permissão de Administrador nem compartilhamento de pasta — ele registra diretamente em `HKCU\Software\Microsoft\Office\16.0\WEF\Developer`).
 3. Feche e abra novamente o **Microsoft Excel**.
-4. Vá em **Página Inicial → Suplementos → Mais Suplementos** (ou **Inserir → Meus Suplementos**) → aba **Pasta Compartilhada** → selecione **OpenRouter AI** → **Adicionar**.
+4. Clique no botão **OpenRouter AI** na aba **Página Inicial** — ou vá em **Página Inicial → Suplementos → Mais Suplementos → Meus Suplementos → Suplementos do Desenvolvedor → OpenRouter AI**.
 
 ### Instalação manual (alternativa)
 
