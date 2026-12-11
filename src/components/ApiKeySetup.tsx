@@ -4,13 +4,19 @@ import { validateApiKey } from '../services/openrouter';
 
 interface ApiKeySetupProps {
   initialModel: string;
-  onComplete: (apiKey: string, model: string) => void;
+  initialClearOnClose?: boolean;
+  onComplete: (apiKey: string, model: string, clearOnClose: boolean) => void;
 }
 
-export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({ initialModel, onComplete }) => {
+export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({
+  initialModel,
+  initialClearOnClose = true,
+  onComplete,
+}) => {
   const [apiKey, setApiKey] = useState('');
   const [showKey, setShowKey] = useState(false);
   const [model, setModel] = useState(initialModel || DEFAULT_MODEL);
+  const [clearOnClose, setClearOnClose] = useState(initialClearOnClose);
   const [isValidating, setIsValidating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,7 +39,7 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({ initialModel, onComple
       return;
     }
 
-    onComplete(trimmed, model);
+    onComplete(trimmed, model, clearOnClose);
   };
 
   const handleSaveWithoutValidation = () => {
@@ -42,7 +48,7 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({ initialModel, onComple
       setError('Informe sua chave de API antes de salvar.');
       return;
     }
-    onComplete(trimmed, model);
+    onComplete(trimmed, model, clearOnClose);
   };
 
   return (
@@ -94,6 +100,21 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({ initialModel, onComple
             ))}
           </select>
 
+          <label className="checkbox-card" htmlFor="setup-clear-on-close">
+            <input
+              id="setup-clear-on-close"
+              type="checkbox"
+              checked={clearOnClose}
+              onChange={(e) => setClearOnClose(e.target.checked)}
+            />
+            <div className="checkbox-text">
+              <strong>Apagar chave ao fechar o Excel / painel</strong>
+              <span>
+                Recomendado para laboratórios e computadores compartilhados. Desmarque apenas no seu computador pessoal.
+              </span>
+            </div>
+          </label>
+
           {error && <div className="error-box">{error}</div>}
 
           <button type="submit" className="primary-btn" disabled={isValidating}>
@@ -113,7 +134,10 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({ initialModel, onComple
         </form>
 
         <p className="setup-hint">
-          Sua chave fica salva localmente apenas neste computador/Excel. Obtenha uma chave em{' '}
+          {clearOnClose
+            ? 'Modo sessão ativo: sua chave será apagada automaticamente ao fechar o painel ou o Excel.'
+            : 'Sua chave ficará salva localmente neste computador.'}{' '}
+          Obtenha uma chave em{' '}
           <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">
             openrouter.ai/keys
           </a>

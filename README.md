@@ -53,11 +53,13 @@ reg add "HKCU\Software\Microsoft\Office\16.0\WEF\Developer" /v "f4e2a8c1-7b3d-4e
 
 ---
 
-## Primeira abertura
+## Primeira abertura e segurança da chave
 
-Ao abrir o painel do suplemento pela primeira vez, ele solicitará sua **chave de API do OpenRouter** (`sk-or-v1-...`) e o modelo padrão desejado. A chave é validada e salva localmente apenas no armazenamento do suplemento.
+Ao abrir o painel do suplemento pela primeira vez, ele solicitará sua **chave de API do OpenRouter** (`sk-or-v1-...`) e o modelo padrão desejado.
 
-Você pode trocar a chave ou o modelo a qualquer momento clicando em **Config** no topo do painel.
+- **Apagar chave ao fechar (ativado por padrão):** a caixa **"Apagar chave ao fechar o Excel / painel"** já vem **marcada por padrão**, guardando a chave apenas na memória da sessão atual (`sessionStorage`). Assim que o painel ou o Excel é fechado, a chave é apagada automaticamente — ideal para laboratórios e computadores compartilhados.
+- **Computador pessoal:** se desejar manter a chave salva permanentemente na sua máquina (`localStorage`), basta desmarcar essa caixa na tela inicial ou alterar depois clicando em **Config** no topo do painel.
+- **Prompts e consolidação da sessão:** use o botão **Prompts** (ou **Gerar prompt final da sessão**) para unificar vários pedidos da conversa em um único prompt reutilizável e salvar seus prompts favoritos.
 
 ## O que o assistente consegue fazer no Excel
 

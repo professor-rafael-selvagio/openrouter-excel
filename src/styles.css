@@ -117,6 +117,44 @@ body,
   white-space: nowrap;
 }
 
+.checkbox-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid #cce6d7;
+  border-radius: 7px;
+  background: var(--excel-green-soft);
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.checkbox-card input[type='checkbox'] {
+  margin: 2px 0 0 0;
+  accent-color: var(--excel-green);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.checkbox-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.35;
+}
+
+.checkbox-text strong {
+  font-size: 12px;
+  color: #0d5c30;
+}
+
+.checkbox-text span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
 .primary-btn {
   margin-top: 4px;
   padding: 9px 14px;

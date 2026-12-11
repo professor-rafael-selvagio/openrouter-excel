@@ -1,6 +1,7 @@
 export interface AppSettings {
   apiKey: string;
   model: string;
+  clearOnClose: boolean;
 }
 
 export interface ToolExecutionLog {

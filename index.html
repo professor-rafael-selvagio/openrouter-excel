@@ -312,11 +312,16 @@
           opções.</li>
         <li>Na primeira abertura, o painel lateral exibirá a tela <strong>Conectar ao OpenRouter</strong> (<em>Figura
             8</em>).</li>
-        <li>Cole sua chave <code>sk-or-v1-...</code> no campo <strong>Chave de API (API Key)</strong>, escolha o
-          <strong>Modelo padrão</strong> (ex.: <code>GPT-4o Mini</code>) e clique em <strong>Validar e
-            Continuar</strong> (<em>Figura 9</em>).</li>
+        <li>Cole sua chave <code>sk-or-v1-...</code> no campo <strong>Chave de API (API Key)</strong> e escolha o
+          <strong>Modelo padrão</strong> (ex.: <code>GPT-4o Mini</code>).</li>
+        <li>A caixa <strong>"Apagar chave ao fechar o Excel / painel"</strong> já vem <strong>marcada por
+            padrão</strong> para segurança em laboratórios e computadores compartilhados (mantendo a chave apenas na
+          sessão atual e apagando-a automaticamente ao fechar o painel ou o Excel). Desmarque apenas se estiver no seu
+          computador pessoal e quiser lembrar a chave.</li>
+        <li>Clique em <strong>Validar e Continuar</strong> (<em>Figura 9</em>).</li>
         <li>Se o Windows/Edge exibir a janela <strong>Salvar sua senha</strong> (<em>Figura 10</em>), clique em
-          <strong>Agora não</strong> — sua chave já fica salva localmente pelo próprio suplemento.</li>
+          <strong>Agora não</strong> — nunca salve sua chave no gerenciador de senhas do navegador em computadores
+          compartilhados.</li>
       </ol>
 
       <div class="figure-grid-2">
@@ -448,9 +453,10 @@
           listado em <a href="https://openrouter.ai/models" target="_blank"
             rel="noreferrer"><strong>openrouter.ai/models</strong></a> — e clique em <strong>Salvar alterações</strong>
           (<em>Figura 15</em>).</li>
-        <li>Para <strong>excluir/desconectar</strong> sua chave de API deste computador (indispensável ao encerrar aulas
-          ou uso em computadores compartilhados), clique no botão vermelho <strong>Desconectar chave</strong>
-          (<em>Figura 16</em>).</li>
+        <li>Você também pode marcar ou desmarcar a opção <strong>"Apagar chave ao fechar o Excel / painel"</strong> para
+          alternar entre o modo sessão temporária (padrão) e o salvamento permanente no computador pessoal.</li>
+        <li>Para <strong>excluir/desconectar imediatamente</strong> sua chave de API deste computador antes mesmo de
+          fechar o Excel, clique no botão vermelho <strong>Desconectar chave</strong> (<em>Figura 16</em>).</li>
       </ol>
 
       <div class="figure-grid-3">
@@ -580,8 +586,10 @@
       </div>
 
       <div class="note-red" style="margin-top: 0;">
-        <strong>Privacidade e LGPD:</strong> Este suplemento não possui servidor próprio — sua chave de API fica salva
-        apenas localmente (<code>localStorage</code>) no seu computador. Contudo, ao fazer um pedido, o texto enviado e
+        <strong>Privacidade e LGPD:</strong> Este suplemento não possui servidor próprio — por padrão, sua chave de API
+        fica retida apenas na memória temporária da sessão (<code>sessionStorage</code>) e é apagada automaticamente ao
+        fechar o painel ou o Excel (ou salva em <code>localStorage</code> somente se você desmarcar a opção de limpeza
+        automática). Contudo, ao fazer um pedido, o texto enviado e
         os intervalos da planilha consultados pela IA são transmitidos ao <strong>OpenRouter</strong> e ao
         <strong>provedor do modelo selecionado</strong> (OpenAI, Anthropic, Google, DeepSeek etc.) para gerar a
         resposta. <strong>Não utilize o assistente com dados pessoais sensíveis (CPF, RG, salários nominais, prontuários)

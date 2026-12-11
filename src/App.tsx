@@ -12,19 +12,25 @@ export const App: React.FC<AppProps> = ({ isExcelHost }) => {
   const [settings, setSettings] = useState(() => loadSettings());
   const [showSettings, setShowSettings] = useState(false);
 
-  const handleSetupComplete = (apiKey: string, model: string) => {
-    saveApiKey(apiKey);
+  const handleSetupComplete = (apiKey: string, model: string, clearOnClose: boolean) => {
+    saveApiKey(apiKey, clearOnClose);
     saveModel(model);
-    setSettings({ apiKey, model });
+    setSettings({ apiKey, model, clearOnClose });
   };
 
   const handleRemoveKey = () => {
     clearApiKey();
-    setSettings((prev) => ({ ...prev, apiKey: '' }));
+    setSettings((prev) => ({ ...prev, apiKey: '', clearOnClose: true }));
   };
 
   if (!settings.apiKey) {
-    return <ApiKeySetup initialModel={settings.model} onComplete={handleSetupComplete} />;
+    return (
+      <ApiKeySetup
+        initialModel={settings.model}
+        initialClearOnClose={settings.clearOnClose}
+        onComplete={handleSetupComplete}
+      />
+    );
   }
 
   return (
@@ -39,6 +45,7 @@ export const App: React.FC<AppProps> = ({ isExcelHost }) => {
         <SettingsModal
           currentApiKey={settings.apiKey}
           currentModel={settings.model}
+          currentClearOnClose={settings.clearOnClose}
           onSave={handleSetupComplete}
           onRemoveKey={handleRemoveKey}
           onClose={() => setShowSettings(false)}

@@ -2,6 +2,7 @@ import type { AppSettings, ModelOption, SavedPrompt } from '../types';
 
 const API_KEY_STORAGE_KEY = 'openrouter_excel_api_key';
 const MODEL_STORAGE_KEY = 'openrouter_excel_model';
+const CLEAR_ON_CLOSE_STORAGE_KEY = 'openrouter_excel_clear_on_close';
 const SAVED_PROMPTS_STORAGE_KEY = 'openrouter_excel_saved_prompts';
 
 export const DEFAULT_MODEL = 'openai/gpt-4o-mini';
@@ -24,28 +25,69 @@ const LEGACY_MODEL_MIGRATIONS: Record<string, string> = {
 
 export function loadSettings(): AppSettings {
   try {
-    const apiKey = localStorage.getItem(API_KEY_STORAGE_KEY) ?? '';
+    const clearPref = localStorage.getItem(CLEAR_ON_CLOSE_STORAGE_KEY);
+    // Default is true (checked by default: clear key when Excel/taskpane closes)
+    const clearOnClose = clearPref === null ? true : clearPref !== 'false';
+
+    let apiKey = '';
+    if (clearOnClose) {
+      // Defensive cleanup: ensure no persistent key remains on disk when clearOnClose is active
+      localStorage.removeItem(API_KEY_STORAGE_KEY);
+      apiKey = sessionStorage.getItem(API_KEY_STORAGE_KEY) ?? '';
+    } else {
+      apiKey =
+        localStorage.getItem(API_KEY_STORAGE_KEY) ??
+        sessionStorage.getItem(API_KEY_STORAGE_KEY) ??
+        '';
+    }
+
     const rawModel = (localStorage.getItem(MODEL_STORAGE_KEY) ?? DEFAULT_MODEL).trim();
     const model = LEGACY_MODEL_MIGRATIONS[rawModel] ?? (rawModel || DEFAULT_MODEL);
     return {
       apiKey: apiKey.trim(),
       model,
+      clearOnClose,
     };
   } catch {
-    return { apiKey: '', model: DEFAULT_MODEL };
+    return { apiKey: '', model: DEFAULT_MODEL, clearOnClose: true };
   }
 }
 
-export function saveApiKey(apiKey: string): void {
+export function saveApiKey(apiKey: string, clearOnClose = true): void {
+  const trimmed = apiKey.trim();
   try {
-    const trimmed = apiKey.trim();
-    if (trimmed) {
-      localStorage.setItem(API_KEY_STORAGE_KEY, trimmed);
-    } else {
-      localStorage.removeItem(API_KEY_STORAGE_KEY);
-    }
+    localStorage.setItem(CLEAR_ON_CLOSE_STORAGE_KEY, clearOnClose ? 'true' : 'false');
   } catch {
-    // Ignore storage errors in restricted environments
+    // Ignore storage errors
+  }
+
+  if (!trimmed) {
+    clearApiKey();
+    return;
+  }
+
+  if (clearOnClose) {
+    try {
+      localStorage.removeItem(API_KEY_STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+    try {
+      sessionStorage.setItem(API_KEY_STORAGE_KEY, trimmed);
+    } catch {
+      // Ignore
+    }
+  } else {
+    try {
+      sessionStorage.removeItem(API_KEY_STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+    try {
+      localStorage.setItem(API_KEY_STORAGE_KEY, trimmed);
+    } catch {
+      // Ignore
+    }
   }
 }
 
@@ -61,6 +103,12 @@ export function saveModel(model: string): void {
 export function clearApiKey(): void {
   try {
     localStorage.removeItem(API_KEY_STORAGE_KEY);
+    localStorage.setItem(CLEAR_ON_CLOSE_STORAGE_KEY, 'true');
+  } catch {
+    // Ignore storage errors
+  }
+  try {
+    sessionStorage.removeItem(API_KEY_STORAGE_KEY);
   } catch {
     // Ignore storage errors
   }

@@ -5,7 +5,8 @@ import { validateApiKey } from '../services/openrouter';
 interface SettingsModalProps {
   currentApiKey: string;
   currentModel: string;
-  onSave: (apiKey: string, model: string) => void;
+  currentClearOnClose: boolean;
+  onSave: (apiKey: string, model: string, clearOnClose: boolean) => void;
   onRemoveKey: () => void;
   onClose: () => void;
 }
@@ -13,6 +14,7 @@ interface SettingsModalProps {
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   currentApiKey,
   currentModel,
+  currentClearOnClose,
   onSave,
   onRemoveKey,
   onClose,
@@ -22,6 +24,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [showKey, setShowKey] = useState(false);
   const [selectedPreset, setSelectedPreset] = useState(isCurated ? currentModel : '__custom__');
   const [customModel, setCustomModel] = useState(isCurated ? '' : currentModel);
+  const [clearOnClose, setClearOnClose] = useState(currentClearOnClose);
   const [isValidating, setIsValidating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -48,7 +51,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       }
     }
 
-    onSave(trimmedKey, effectiveModel);
+    onSave(trimmedKey, effectiveModel, clearOnClose);
     onClose();
   };
 
@@ -113,10 +116,25 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className="text-input"
                 value={customModel}
                 onChange={(e) => setCustomModel(e.target.value)}
-                placeholder="ex: anthropic/claude-3.5-sonnet"
+                placeholder="ex: anthropic/claude-sonnet-5.5"
               />
             </>
           )}
+
+          <label className="checkbox-card" htmlFor="settings-clear-on-close">
+            <input
+              id="settings-clear-on-close"
+              type="checkbox"
+              checked={clearOnClose}
+              onChange={(e) => setClearOnClose(e.target.checked)}
+            />
+            <div className="checkbox-text">
+              <strong>Apagar chave ao fechar o Excel / painel</strong>
+              <span>
+                Mantém a chave apenas nesta sessão. Desmarque se quiser lembrá-la neste computador.
+              </span>
+            </div>
+          </label>
 
           {error && <div className="error-box">{error}</div>}
 
