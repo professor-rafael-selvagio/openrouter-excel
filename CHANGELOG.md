@@ -2,6 +2,10 @@
 
 Todas as mudanças relevantes do suplemento **OpenRouter AI para Excel** são documentadas neste arquivo.
 
+## [1.2.3] - 2026-12-11
+
+- **Modelo padrão em Grátis e cache automático:** movido `OpenAI: ChatGPT 4o Mini (Grátis)` para o topo de **Grátis (Sem custo)**, sincronizada a versão `1.2.3.0` em **Informações de Segurança** (`manifest.xml`) e adicionada verificação automática de nova versão (`version.json`) para evitar cache antigo no Excel.
+
 ## [1.2.2] - 2026-12-11
 
 - **Seletor enxuto dividido em Grátis e Pagos:** reduzida a lista para 9 modelos principais verificados com endpoints ativos e agrupados claramente em **Grátis (Sem custo)** (3 modelos `:free`) e **Pagos (Requer créditos)** (6 modelos), mantendo validação automática na API do OpenRouter e opção de digitar ID manual em Configurações.

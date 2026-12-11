@@ -19,13 +19,25 @@ if (!fs.existsSync(path.join(root, 'dist'))) {
   process.exit(1);
 }
 
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const manifestPath = path.join(root, 'manifest.xml');
+const expectedXmlVersion = `${pkg.version}.0`;
+const manifestXml = fs.readFileSync(manifestPath, 'utf8');
+const updatedXml = manifestXml.replace(
+  /<Version>[^<]+<\/Version>/,
+  `<Version>${expectedXmlVersion}</Version>`
+);
+if (updatedXml !== manifestXml) {
+  fs.writeFileSync(manifestPath, updatedXml);
+  console.log(`Synced manifest.xml <Version> to ${expectedXmlVersion}`);
+}
+
 fs.mkdirSync(outDir, { recursive: true });
 for (const [src, dest] of files) {
   fs.copyFileSync(path.join(root, src), path.join(outDir, dest));
   console.log(`Copied ${src} -> dist/downloads/${dest}`);
 }
 
-const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 fs.writeFileSync(
   path.join(root, 'dist', 'version.json'),
   JSON.stringify({ version: pkg.version })

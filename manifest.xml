@@ -5,7 +5,7 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>f4e2a8c1-7b3d-4e9a-9c5f-2d8a1b4e6f03</Id>
-  <Version>1.2.2.0</Version>
+  <Version>1.2.3.0</Version>
   <ProviderName>Rafael de Sena Selvagio</ProviderName>
   <DefaultLocale>pt-BR</DefaultLocale>
   <DisplayName DefaultValue="OpenRouter AI"/>

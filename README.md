@@ -3,7 +3,7 @@
 Suplemento moderno para Microsoft Excel (Office.js) conectado ao **OpenRouter**, permitindo usar modelos como GPT-4o, Claude Sonnet, Gemini e DeepSeek diretamente em um painel lateral para ler, criar, editar, formatar e gerar gráficos na sua planilha.
 
 - **Manual do Usuário & Suporte (com opção de Salvar em PDF)**: https://professor-rafael-selvagio.github.io/openrouter-excel/
-- **Versão atual**: `1.2.2` ([Histórico de Versões](./CHANGELOG.md))
+- **Versão atual**: `1.2.3` ([Histórico de Versões](./CHANGELOG.md))
 
 > Como o suplemento já está hospedado online no GitHub Pages, você **não precisa instalar Node.js nem rodar nenhum servidor local** (`npm run dev`) para usá-lo no Excel.
 
@@ -80,6 +80,7 @@ Ao abrir o painel do suplemento pela primeira vez, ele solicitará sua **chave d
 
 ## Histórico de Versões
 
+- **v1.2.3 (11/12/2026)**: ChatGPT 4o Mini movido para o grupo Grátis, versão sincronizada em Informações de Segurança (`manifest.xml`) e limpeza automática de cache.
 - **v1.2.2 (11/12/2026)**: seletor enxuto de modelos dividido em **Grátis (Sem custo)** e **Pagos (Requer créditos)**.
 - **v1.2.1 (11/12/2026)**: carregamento ao vivo do catálogo de modelos ativos do OpenRouter com filtro de busca e migração automática de IDs descontinuados.
 - **v1.2.0 (11/12/2026)**: limpeza automática da chave ao fechar o Excel ativada por padrão, biblioteca de Prompts Salvos, geração de Prompt Final da Sessão com IA, limite ampliado para 20 etapas e aba Sobre & Suporte.
