@@ -8,20 +8,31 @@ const SAVED_PROMPTS_STORAGE_KEY = 'openrouter_excel_saved_prompts';
 export const DEFAULT_MODEL = 'openai/gpt-4o-mini';
 
 export const CURATED_MODELS: ModelOption[] = [
-  { id: 'openai/gpt-4o-mini', label: 'GPT-4o Mini (Rápido e econômico)' },
-  { id: 'anthropic/claude-haiku-5.5', label: 'Claude Haiku 5.5 (Ultra rápido e barato)' },
-  { id: 'anthropic/claude-sonnet-5.5', label: 'Claude Sonnet 5.5 (Excelente em raciocínio)' },
-  { id: 'google/gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (Ágil e moderno)' },
-  { id: 'openai/gpt-4o', label: 'GPT-4o (Alta precisão)' },
-  { id: 'deepseek/deepseek-chat-v3-0324', label: 'DeepSeek V3 (Custo-benefício)' },
-  { id: 'google/gemma-4-31b-it:free', label: 'Gemma 4 31B (Gratuito • :free)' },
+  { id: 'openai/gpt-4o-mini', label: 'OpenAI: GPT-4o Mini (Rápido e econômico)' },
+  { id: 'openai/gpt-5-mini', label: 'OpenAI: GPT-5 Mini (Nova geração rápida)' },
+  { id: 'anthropic/claude-haiku-5.5', label: 'Anthropic: Claude Haiku 5.5 (Ultra rápido e barato)' },
+  { id: 'anthropic/claude-sonnet-5.5', label: 'Anthropic: Claude Sonnet 5.5 (Excelente em raciocínio)' },
+  { id: 'anthropic/claude-opus-5.5', label: 'Anthropic: Claude Opus 5.5 (Máxima capacidade)' },
+  { id: 'google/gemini-3.8-flash', label: 'Google: Gemini 3.8 Flash (Ágil e econômico)' },
+  { id: 'google/gemini-4-hydrogen', label: 'Google: Gemini 4 Hydrogen (Moderno e preciso)' },
+  { id: 'deepseek/deepseek-v4.1-flash', label: 'DeepSeek: V4.1 Flash (Ultra econômico)' },
+  { id: 'deepseek/deepseek-chat-v3-0324', label: 'DeepSeek: V3 (Custo-benefício)' },
+  { id: 'google/gemma-4-31b-it:free', label: 'Google: Gemma 4 31B (Gratuito • :free)' },
 ];
 
-const LEGACY_MODEL_MIGRATIONS: Record<string, string> = {
+export const LEGACY_MODEL_MIGRATIONS: Record<string, string> = {
   'anthropic/claude-sonnet-4': 'anthropic/claude-sonnet-5.5',
-  'google/gemini-2.5-flash': 'google/gemini-4-hydrogen',
+  'anthropic/claude-3.5-sonnet': 'anthropic/claude-sonnet-5.5',
+  'anthropic/claude-3.7-sonnet': 'anthropic/claude-sonnet-5.5',
+  'anthropic/claude-3-5-haiku': 'anthropic/claude-haiku-5.5',
+  'google/gemini-2.5-flash': 'google/gemini-3.8-flash',
   'google/gemini-2.5-pro': 'google/gemini-4-hydrogen',
 };
+
+export function resolveActiveModelId(modelId: string): string {
+  const trimmed = modelId.trim() || DEFAULT_MODEL;
+  return LEGACY_MODEL_MIGRATIONS[trimmed] ?? trimmed;
+}
 
 export function loadSettings(): AppSettings {
   try {
@@ -42,7 +53,10 @@ export function loadSettings(): AppSettings {
     }
 
     const rawModel = (localStorage.getItem(MODEL_STORAGE_KEY) ?? DEFAULT_MODEL).trim();
-    const model = LEGACY_MODEL_MIGRATIONS[rawModel] ?? (rawModel || DEFAULT_MODEL);
+    const model = resolveActiveModelId(rawModel);
+    if (rawModel && model !== rawModel) {
+      localStorage.setItem(MODEL_STORAGE_KEY, model);
+    }
     return {
       apiKey: apiKey.trim(),
       model,

@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.2.1';
 
 export const DEVELOPER_INFO = {
   name: 'Rafael de Sena Selvagio',
@@ -17,6 +17,14 @@ export interface VersionEntry {
 }
 
 export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: '1.2.1',
+    date: '11/12/2026',
+    highlights: [
+      'Catálogo de modelos carregado ao vivo da API do OpenRouter (apenas modelos ativos compatíveis com ferramentas), com busca rápida em Config.',
+      'Migração automática de modelos antigos descontinuados (como claude-sonnet-4 para claude-sonnet-5.5) e botão de recarga para limpar cache do Excel.',
+    ],
+  },
   {
     version: '1.2.0',
     date: '11/12/2026',

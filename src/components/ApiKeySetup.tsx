@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { CURATED_MODELS, DEFAULT_MODEL } from '../services/storage';
-import { validateApiKey } from '../services/openrouter';
+import React, { useEffect, useMemo, useState } from 'react';
+import { fetchAvailableModels, validateApiKey } from '../services/openrouter';
+import { CURATED_MODELS, DEFAULT_MODEL, resolveActiveModelId } from '../services/storage';
+import type { ModelOption } from '../types';
 import { APP_VERSION, DEVELOPER_INFO } from '../version';
 
 interface ApiKeySetupProps {
@@ -16,10 +17,31 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({
 }) => {
   const [apiKey, setApiKey] = useState('');
   const [showKey, setShowKey] = useState(false);
-  const [model, setModel] = useState(initialModel || DEFAULT_MODEL);
+  const [model, setModel] = useState(() => resolveActiveModelId(initialModel || DEFAULT_MODEL));
+  const [liveModels, setLiveModels] = useState<ModelOption[]>(CURATED_MODELS);
   const [clearOnClose, setClearOnClose] = useState(initialClearOnClose);
   const [isValidating, setIsValidating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    void fetchAvailableModels().then((models) => {
+      if (!mounted) return;
+      setLiveModels(models);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const { recommended, freeModels, otherModels } = useMemo(() => {
+    const liveIds = new Set(liveModels.map((m) => m.id));
+    const rec = CURATED_MODELS.filter((m) => liveIds.size === 0 || liveIds.has(m.id));
+    const recIds = new Set(rec.map((m) => m.id));
+    const free = liveModels.filter((m) => !recIds.has(m.id) && m.id.endsWith(':free'));
+    const others = liveModels.filter((m) => !recIds.has(m.id) && !m.id.endsWith(':free'));
+    return { recommended: rec, freeModels: free, otherModels: others };
+  }, [liveModels]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,7 +108,7 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({
           </div>
 
           <label className="field-label" htmlFor="setup-model-select">
-            Modelo padrão
+            Modelo padrão ({liveModels.length} disponíveis)
           </label>
           <select
             id="setup-model-select"
@@ -94,11 +116,31 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({
             value={model}
             onChange={(e) => setModel(e.target.value)}
           >
-            {CURATED_MODELS.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.label}
-              </option>
-            ))}
+            <optgroup label="Recomendados">
+              {recommended.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))}
+            </optgroup>
+            {freeModels.length > 0 && (
+              <optgroup label="Gratuitos (:free)">
+                {freeModels.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.label}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            {otherModels.length > 0 && (
+              <optgroup label="Todos os modelos compatíveis (OpenRouter)">
+                {otherModels.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.label} ({m.id})
+                  </option>
+                ))}
+              </optgroup>
+            )}
           </select>
 
           <label className="checkbox-card" htmlFor="setup-clear-on-close">
@@ -144,6 +186,7 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({
           </a>
           .
         </p>
+
         <div className="setup-dev-footer">
           <div className="setup-dev-name">{DEVELOPER_INFO.name}</div>
           <div className="setup-dev-links">

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { CURATED_MODELS, DEFAULT_MODEL } from '../services/storage';
-import { validateApiKey } from '../services/openrouter';
+import React, { useEffect, useMemo, useState } from 'react';
+import { fetchAvailableModels, validateApiKey } from '../services/openrouter';
+import { CURATED_MODELS, DEFAULT_MODEL, resolveActiveModelId } from '../services/storage';
+import type { ModelOption } from '../types';
 import { APP_VERSION, DEVELOPER_INFO, VERSION_HISTORY } from '../version';
 
 export type SettingsTab = 'general' | 'about';
@@ -25,18 +26,61 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClose,
 }) => {
   const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
+  const resolvedInitial = resolveActiveModelId(currentModel);
 
-  const isCurated = CURATED_MODELS.some((m) => m.id === currentModel);
   const [apiKey, setApiKey] = useState(currentApiKey);
   const [showKey, setShowKey] = useState(false);
-  const [selectedPreset, setSelectedPreset] = useState(isCurated ? currentModel : '__custom__');
-  const [customModel, setCustomModel] = useState(isCurated ? '' : currentModel);
+  const [liveModels, setLiveModels] = useState<ModelOption[]>(CURATED_MODELS);
+  const [isLoadingModels, setIsLoadingModels] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedModel, setSelectedModel] = useState(resolvedInitial);
+  const [customModel, setCustomModel] = useState('');
   const [clearOnClose, setClearOnClose] = useState(currentClearOnClose);
   const [isValidating, setIsValidating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const loadModels = async (force = false) => {
+    setIsLoadingModels(true);
+    const models = await fetchAvailableModels(force);
+    setLiveModels(models);
+    const exists =
+      models.some((m) => m.id === resolvedInitial) ||
+      CURATED_MODELS.some((m) => m.id === resolvedInitial);
+    if (!exists && resolvedInitial) {
+      setSelectedModel('__custom__');
+      setCustomModel(resolvedInitial);
+    }
+    setIsLoadingModels(false);
+  };
+
+  useEffect(() => {
+    void loadModels(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const { recommended, freeModels, otherModels } = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const matches = (m: ModelOption) =>
+      !q || m.label.toLowerCase().includes(q) || m.id.toLowerCase().includes(q);
+
+    const liveIds = new Set(liveModels.map((m) => m.id));
+    const rec = CURATED_MODELS.filter(
+      (m) => (liveIds.size === 0 || liveIds.has(m.id)) && matches(m)
+    );
+    const recIds = new Set(CURATED_MODELS.map((m) => m.id));
+    const free = liveModels.filter(
+      (m) => !recIds.has(m.id) && m.id.endsWith(':free') && matches(m)
+    );
+    const others = liveModels.filter(
+      (m) => !recIds.has(m.id) && !m.id.endsWith(':free') && matches(m)
+    );
+    return { recommended: rec, freeModels: free, otherModels: others };
+  }, [liveModels, searchQuery]);
+
   const effectiveModel =
-    selectedPreset === '__custom__' ? customModel.trim() || DEFAULT_MODEL : selectedPreset;
+    selectedModel === '__custom__'
+      ? resolveActiveModelId(customModel.trim() || DEFAULT_MODEL)
+      : resolveActiveModelId(selectedModel);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,6 +104,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
     onSave(trimmedKey, effectiveModel, clearOnClose);
     onClose();
+  };
+
+  const handleForceReloadAddin = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('v', String(Date.now()));
+    window.location.replace(url.toString());
   };
 
   return (
@@ -113,24 +163,65 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </button>
             </div>
 
-            <label className="field-label" htmlFor="settings-model-select">
-              Modelo do OpenRouter
-            </label>
+            <div className="label-row">
+              <label className="field-label" htmlFor="settings-model-select">
+                Modelo ({liveModels.length} ativos no OpenRouter)
+              </label>
+              <button
+                type="button"
+                className="link-btn"
+                onClick={() => void loadModels(true)}
+                disabled={isLoadingModels}
+              >
+                {isLoadingModels ? 'Atualizando...' : 'Atualizar lista'}
+              </button>
+            </div>
+
+            <input
+              type="text"
+              className="text-input"
+              placeholder="Filtrar modelos (ex: claude, gemini, gpt, free)..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+
             <select
               id="settings-model-select"
               className="select-input"
-              value={selectedPreset}
-              onChange={(e) => setSelectedPreset(e.target.value)}
+              value={selectedModel}
+              onChange={(e) => setSelectedModel(e.target.value)}
             >
-              {CURATED_MODELS.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.label}
-                </option>
-              ))}
-              <option value="__custom__">Outro modelo (digitar ID)...</option>
+              {recommended.length > 0 && (
+                <optgroup label="Recomendados">
+                  {recommended.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {freeModels.length > 0 && (
+                <optgroup label="Gratuitos (:free)">
+                  {freeModels.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {otherModels.length > 0 && (
+                <optgroup label="Todos os modelos compatíveis (OpenRouter)">
+                  {otherModels.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label} ({m.id})
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              <option value="__custom__">Outro modelo (digitar ID manualmente)...</option>
             </select>
 
-            {selectedPreset === '__custom__' && (
+            {selectedModel === '__custom__' && (
               <>
                 <label className="field-label" htmlFor="settings-custom-model">
                   ID do modelo no OpenRouter
@@ -215,6 +306,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     GitHub
                   </a>
                 </div>
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={handleForceReloadAddin}
+                  title="Limpa o cache do painel e carrega a versão mais recente publicada"
+                >
+                  Verificar atualizações / Recarregar painel
+                </button>
               </div>
             </div>
 

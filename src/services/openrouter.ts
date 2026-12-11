@@ -1,13 +1,69 @@
 import { EXCEL_SYSTEM_PROMPT, EXCEL_TOOLS } from '../excel/tools';
 import type {
   ChatMessage,
+  ModelOption,
   OpenRouterMessage,
   OpenRouterToolCall,
   ToolExecutionLog,
 } from '../types';
+import { CURATED_MODELS, resolveActiveModelId } from './storage';
 
 const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 const MAX_TOOL_ROUNDS = 20;
+
+let cachedLiveModels: ModelOption[] | null = null;
+
+export async function fetchAvailableModels(forceRefresh = false): Promise<ModelOption[]> {
+  if (cachedLiveModels && !forceRefresh) {
+    return cachedLiveModels;
+  }
+
+  try {
+    const response = await fetch(`${OPENROUTER_BASE_URL}/models`, { method: 'GET' });
+    if (!response.ok) {
+      return CURATED_MODELS;
+    }
+
+    const payload = (await response.json()) as {
+      data?: Array<{
+        id?: string;
+        name?: string;
+        supported_parameters?: string[];
+        pricing?: { prompt?: string; completion?: string };
+      }>;
+    };
+
+    const list = payload.data ?? [];
+    const toolCapable: ModelOption[] = [];
+
+    for (const item of list) {
+      const id = item.id?.trim();
+      if (!id || id.includes(':batch')) continue;
+      const params = item.supported_parameters ?? [];
+      if (!params.includes('tools')) continue;
+
+      const isFree =
+        id.endsWith(':free') ||
+        (Number(item.pricing?.prompt ?? 1) === 0 && Number(item.pricing?.completion ?? 1) === 0);
+      const displayName = item.name?.trim() || id;
+      const label = isFree && !displayName.toLowerCase().includes('free')
+        ? `${displayName} (Gratuito)`
+        : displayName;
+
+      toolCapable.push({ id, label });
+    }
+
+    if (toolCapable.length === 0) {
+      return CURATED_MODELS;
+    }
+
+    toolCapable.sort((a, b) => a.label.localeCompare(b.label));
+    cachedLiveModels = toolCapable;
+    return toolCapable;
+  } catch {
+    return CURATED_MODELS;
+  }
+}
 
 export interface KeyValidationResult {
   valid: boolean;
@@ -106,6 +162,7 @@ export async function runAgentTurn({
   executeTool,
   onToolEvent,
 }: RunAgentTurnParams): Promise<RunAgentTurnResult> {
+  const activeModel = resolveActiveModelId(model);
   const messages: OpenRouterMessage[] = [
     { role: 'system', content: EXCEL_SYSTEM_PROMPT },
     ...history
@@ -133,7 +190,7 @@ export async function runAgentTurn({
         'X-Title': 'OpenRouter Excel',
       },
       body: JSON.stringify({
-        model,
+        model: activeModel,
         messages,
         tools: EXCEL_TOOLS,
         tool_choice: 'auto',
@@ -151,6 +208,11 @@ export async function runAgentTurn({
         }
       } catch {
         // Ignore JSON parse error
+      }
+      if (response.status === 404 || detail.toLowerCase().includes('no endpoints found')) {
+        throw new Error(
+          `O modelo "${activeModel}" não está disponível no momento no OpenRouter. Clique em "Config" no topo do painel para escolher outro modelo ativo.`
+        );
       }
       throw new Error(`OpenRouter retornou erro: ${detail}`);
     }
@@ -275,6 +337,7 @@ export async function generateConsolidatedPrompt({
     })
     .join('\n\n');
 
+  const activeModel = resolveActiveModelId(model);
   const response = await fetch(`${OPENROUTER_BASE_URL}/chat/completions`, {
     method: 'POST',
     headers: {
@@ -287,7 +350,7 @@ export async function generateConsolidatedPrompt({
       'X-Title': 'OpenRouter Excel',
     },
     body: JSON.stringify({
-      model,
+      model: activeModel,
       messages: [
         { role: 'system', content: CONSOLIDATE_SYSTEM_PROMPT },
         {

@@ -83,6 +83,13 @@ body,
   color: var(--text-main);
 }
 
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .input-with-toggle {
   display: flex;
   gap: 6px;

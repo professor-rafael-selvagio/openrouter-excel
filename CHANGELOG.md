@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes do suplemento **OpenRouter AI para Excel** são documentadas neste arquivo.
 
+## [1.2.1] - 2026-12-11
+
+- **Modelos carregados ao vivo do OpenRouter:** a lista de modelos agora consulta diretamente `GET https://openrouter.ai/api/v1/models` em tempo real, filtrando apenas modelos ativos com suporte a `tools`, além de incluir campo de busca rápida em **Config**.
+- **Migração automática e limpeza de cache:** modelos antigos descontinuados (ex.: `anthropic/claude-sonnet-4` → `anthropic/claude-sonnet-5.5`, `google/gemini-2.5-flash` → `google/gemini-3.8-flash`) são substituídos automaticamente, e foi adicionado botão de atualização de cache em **Sobre & Suporte**.
+
 ## [1.2.0] - 2026-12-11
 
 - **Segurança em laboratórios:** adicionada a opção **"Apagar chave ao fechar o Excel / painel"** marcada por padrão na tela inicial e em Configurações (`sessionStorage`).
