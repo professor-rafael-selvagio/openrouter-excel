@@ -3,13 +3,15 @@ import { executeExcelTool, getSelectionSummary } from '../excel/executor';
 import { runAgentTurn } from '../services/openrouter';
 import { loadSavedPrompts, persistSavedPrompts } from '../services/storage';
 import type { ChatMessage, SavedPrompt, SelectionSummary, ToolExecutionLog } from '../types';
+import { APP_VERSION } from '../version';
 import { PromptsModal, type PromptsModalTab } from './PromptsModal';
+import type { SettingsTab } from './SettingsModal';
 
 interface ChatPanelProps {
   apiKey: string;
   model: string;
   isExcelHost: boolean;
-  onOpenSettings: () => void;
+  onOpenSettings: (tab?: SettingsTab) => void;
 }
 
 const SUGGESTIONS = [
@@ -172,7 +174,17 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
         <div className="header-left">
           <div className="brand-dot" />
           <div>
-            <div className="header-title">OpenRouter AI</div>
+            <div className="header-title-row">
+              <span className="header-title">OpenRouter AI</span>
+              <button
+                type="button"
+                className="version-pill"
+                onClick={() => onOpenSettings('about')}
+                title="Sobre o desenvolvedor, suporte e histórico de versões"
+              >
+                v{APP_VERSION}
+              </button>
+            </div>
             <div className="header-subtitle" title={model}>
               {shortModelName}
             </div>
@@ -205,8 +217,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
           <button
             type="button"
             className="icon-btn"
-            onClick={onOpenSettings}
-            title="Configurações"
+            onClick={() => onOpenSettings('general')}
+            title="Configurações, suporte e sobre"
           >
             Config
           </button>

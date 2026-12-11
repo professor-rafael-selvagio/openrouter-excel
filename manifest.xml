@@ -5,14 +5,14 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>f4e2a8c1-7b3d-4e9a-9c5f-2d8a1b4e6f03</Id>
-  <Version>1.0.0.0</Version>
-  <ProviderName>OpenRouter Excel</ProviderName>
+  <Version>1.2.0.0</Version>
+  <ProviderName>Rafael de Sena Selvagio</ProviderName>
   <DefaultLocale>pt-BR</DefaultLocale>
   <DisplayName DefaultValue="OpenRouter AI"/>
   <Description DefaultValue="Assistente de IA com OpenRouter para editar e manipular planilhas no Excel."/>
   <IconUrl DefaultValue="https://professor-rafael-selvagio.github.io/openrouter-excel/assets/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://professor-rafael-selvagio.github.io/openrouter-excel/assets/icon-64.png"/>
-  <SupportUrl DefaultValue="https://openrouter.ai"/>
+  <SupportUrl DefaultValue="https://professor-rafael-selvagio.github.io/openrouter-excel/"/>
   <AppDomains>
     <AppDomain>https://openrouter.ai</AppDomain>
     <AppDomain>https://professor-rafael-selvagio.github.io</AppDomain>
@@ -72,7 +72,7 @@
         <bt:Image id="Icon.80x80" DefaultValue="https://professor-rafael-selvagio.github.io/openrouter-excel/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://openrouter.ai"/>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://professor-rafael-selvagio.github.io/openrouter-excel/"/>
         <bt:Url id="Commands.Url" DefaultValue="https://professor-rafael-selvagio.github.io/openrouter-excel/commands.html"/>
         <bt:Url id="Taskpane.Url" DefaultValue="https://professor-rafael-selvagio.github.io/openrouter-excel/taskpane.html"/>
       </bt:Urls>

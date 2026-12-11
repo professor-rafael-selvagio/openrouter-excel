@@ -676,6 +676,29 @@ code {
   color: var(--silver-500);
 }
 
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.footer-link-outline {
+  color: var(--white);
+  background: transparent;
+  border: 1px solid var(--silver-500);
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.footer-link-outline:hover {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+}
+
 .footer-link {
   color: var(--white);
   background: var(--red);

@@ -53,7 +53,7 @@
         <div>
           <div class="manual-meta">
             <span class="meta-pill meta-pill-red">Manual do Usuário</span>
-            <span class="meta-pill">Edição 1.1 • Dez/2026</span>
+            <span class="meta-pill">Versão 1.2.0 • Dez/2026</span>
             <span class="meta-pill">Windows • macOS • Excel Web</span>
             <span class="meta-pill">Rafael de Sena Selvagio • SENAI-SP</span>
           </div>
@@ -435,8 +435,9 @@
           conversa atual (descartando ajustes intermediários) em um <strong>único prompt final completo</strong>.</li>
         <li><strong>Botão Limpar:</strong> limpa o histórico de mensagens do chat lateral para iniciar um novo assunto
           (não apaga os dados já gravados nas células da planilha).</li>
-        <li><strong>Botão Config:</strong> abre a janela de configurações para trocar de modelo, alterar ou desconectar
-          sua chave de API (<em>Figura 14</em>).</li>
+        <li><strong>Botão Config (e selo de versão <code>v1.2.0</code>):</strong> abre a janela de configurações para
+          trocar de modelo, alterar/desconectar sua chave de API e consultar a aba <strong>Sobre &amp; Suporte</strong>
+          (informações do desenvolvedor, links e histórico de versões) (<em>Figura 14</em>).</li>
         <li><strong>Barra de contexto (<code>Aba • Seleção</code>) e Atualizar:</strong> exibe a aba ativa e o intervalo
           selecionado; clique em <strong>Atualizar</strong> para sincronizar o indicador visual caso tenha mudado de
           célula (a IA sempre consulta a seleção real no momento do envio).</li>
@@ -628,6 +629,37 @@
             <code>Cmd + Q</code>.</p>
         </div>
       </div>
+
+      <h3 class="sub-heading">Histórico de Versões</h3>
+      <table class="manual-table">
+        <thead>
+          <tr>
+            <th>Versão</th>
+            <th>Data</th>
+            <th>Principais novidades</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>v1.2.0</strong></td>
+            <td>11/12/2026</td>
+            <td>Limpeza automática da chave ao fechar o Excel ativada por padrão, biblioteca de Prompts Salvos, geração
+              de Prompt Final da Sessão com IA, limite ampliado para 20 etapas e aba Sobre &amp; Suporte.</td>
+          </tr>
+          <tr>
+            <td><strong>v1.1.0</strong></td>
+            <td>10/12/2026</td>
+            <td>Manual do Usuário interativo com opção de Salvar em PDF, QR Code, avisos de LGPD, instaladores em 1
+              clique (Windows e macOS) e catálogo de modelos atualizado.</td>
+          </tr>
+          <tr>
+            <td><strong>v1.0.0</strong></td>
+            <td>10/12/2026</td>
+            <td>Lançamento inicial do suplemento OpenRouter AI para Excel (Office.js) com 10 ferramentas de manipulação
+              de planilhas.</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <!-- Footer -->
@@ -642,10 +674,20 @@
           Corporation.
         </p>
       </div>
-      <a class="footer-link no-print" href="https://github.com/professor-rafael-selvagio/openrouter-excel"
-        target="_blank" rel="noreferrer">
-        Repositório no GitHub →
-      </a>
+      <div class="footer-actions no-print">
+        <a class="footer-link-outline" href="https://www.linkedin.com/in/rafaelselvagio/" target="_blank"
+          rel="noreferrer">
+          LinkedIn
+        </a>
+        <a class="footer-link-outline" href="https://github.com/professor-rafael-selvagio" target="_blank"
+          rel="noreferrer">
+          GitHub
+        </a>
+        <a class="footer-link" href="https://github.com/professor-rafael-selvagio/openrouter-excel" target="_blank"
+          rel="noreferrer">
+          Repositório →
+        </a>
+      </div>
     </footer>
   </main>
 

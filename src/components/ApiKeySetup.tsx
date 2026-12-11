@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CURATED_MODELS, DEFAULT_MODEL } from '../services/storage';
 import { validateApiKey } from '../services/openrouter';
+import { APP_VERSION, DEVELOPER_INFO } from '../version';
 
 interface ApiKeySetupProps {
   initialModel: string;
@@ -54,7 +55,7 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({
   return (
     <div className="setup-container">
       <div className="setup-card">
-        <div className="setup-badge">Excel + OpenRouter</div>
+        <div className="setup-badge">Excel + OpenRouter • v{APP_VERSION}</div>
         <h1 className="setup-title">Conectar ao OpenRouter</h1>
         <p className="setup-subtitle">
           Na primeira abertura, informe sua chave de API do OpenRouter para habilitar o assistente de IA na sua planilha.
@@ -143,6 +144,22 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({
           </a>
           .
         </p>
+        <div className="setup-dev-footer">
+          <div className="setup-dev-name">{DEVELOPER_INFO.name}</div>
+          <div className="setup-dev-links">
+            <a href={DEVELOPER_INFO.supportUrl} target="_blank" rel="noreferrer">
+              Manual &amp; Suporte
+            </a>
+            <span>•</span>
+            <a href={DEVELOPER_INFO.linkedinUrl} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <span>•</span>
+            <a href={DEVELOPER_INFO.githubProfileUrl} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );

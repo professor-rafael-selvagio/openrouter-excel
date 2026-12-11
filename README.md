@@ -2,7 +2,8 @@
 
 Suplemento moderno para Microsoft Excel (Office.js) conectado ao **OpenRouter**, permitindo usar modelos como GPT-4o, Claude Sonnet, Gemini e DeepSeek diretamente em um painel lateral para ler, criar, editar, formatar e gerar gráficos na sua planilha.
 
-- **Guia passo a passo completo (com opção de Salvar em PDF)**: https://professor-rafael-selvagio.github.io/openrouter-excel/
+- **Manual do Usuário & Suporte (com opção de Salvar em PDF)**: https://professor-rafael-selvagio.github.io/openrouter-excel/
+- **Versão atual**: `1.2.0` ([Histórico de Versões](./CHANGELOG.md))
 
 > Como o suplemento já está hospedado online no GitHub Pages, você **não precisa instalar Node.js nem rodar nenhum servidor local** (`npm run dev`) para usá-lo no Excel.
 
@@ -77,9 +78,18 @@ Ao abrir o painel do suplemento pela primeira vez, ele solicitará sua **chave d
 - **Windows**: baixe e execute [**desinstalar-windows.bat**](https://professor-rafael-selvagio.github.io/openrouter-excel/downloads/desinstalar-windows.bat) ([ver código](./scripts/desinstalar-windows.bat)) — ou remova o valor `f4e2a8c1-7b3d-4e9a-9c5f-2d8a1b4e6f03` de `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` e reinicie o Excel.
 - **macOS**: apague o `manifest.xml` (ou `openrouter-excel-manifest.xml`) da pasta `~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/` e feche o Excel com `Cmd + Q`.
 
+## Histórico de Versões
+
+- **v1.2.0 (11/12/2026)**: limpeza automática da chave ao fechar o Excel ativada por padrão, biblioteca de Prompts Salvos, geração de Prompt Final da Sessão com IA, limite ampliado para 20 etapas e aba Sobre & Suporte.
+- **v1.1.0 (10/12/2026)**: Manual do Usuário interativo com PDF/QR Code, avisos de LGPD, instaladores 1 clique (Windows e macOS) e modelos revisados.
+- **v1.0.0 (10/12/2026)**: lançamento inicial do suplemento OpenRouter AI para Excel.
+
+Consulte o histórico detalhado em [`CHANGELOG.md`](./CHANGELOG.md).
+
 ---
 
 **Rafael de Sena Selvagio**  
-SENAI-SP - São Carlos - Faculdade de Tecnologia e Escola SENAI Antonio Adolpho Lobbe | CFP 6.01
+SENAI-SP - São Carlos - Faculdade de Tecnologia e Escola SENAI Antonio Adolpho Lobbe | CFP 6.01  
+[LinkedIn](https://www.linkedin.com/in/rafaelselvagio/) • [GitHub](https://github.com/professor-rafael-selvagio) • [Manual & Suporte](https://professor-rafael-selvagio.github.io/openrouter-excel/)
 
 *Projeto educacional independente, sem vínculo oficial com OpenRouter, Inc. ou Microsoft Corporation.*

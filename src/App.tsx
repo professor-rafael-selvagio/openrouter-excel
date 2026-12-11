@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ApiKeySetup } from './components/ApiKeySetup';
 import { ChatPanel } from './components/ChatPanel';
-import { SettingsModal } from './components/SettingsModal';
+import { SettingsModal, type SettingsTab } from './components/SettingsModal';
 import { clearApiKey, loadSettings, saveApiKey, saveModel } from './services/storage';
 
 interface AppProps {
@@ -10,7 +10,10 @@ interface AppProps {
 
 export const App: React.FC<AppProps> = ({ isExcelHost }) => {
   const [settings, setSettings] = useState(() => loadSettings());
-  const [showSettings, setShowSettings] = useState(false);
+  const [settingsModal, setSettingsModal] = useState<{ open: boolean; tab: SettingsTab }>({
+    open: false,
+    tab: 'general',
+  });
 
   const handleSetupComplete = (apiKey: string, model: string, clearOnClose: boolean) => {
     saveApiKey(apiKey, clearOnClose);
@@ -39,16 +42,17 @@ export const App: React.FC<AppProps> = ({ isExcelHost }) => {
         apiKey={settings.apiKey}
         model={settings.model}
         isExcelHost={isExcelHost}
-        onOpenSettings={() => setShowSettings(true)}
+        onOpenSettings={(tab = 'general') => setSettingsModal({ open: true, tab })}
       />
-      {showSettings && (
+      {settingsModal.open && (
         <SettingsModal
           currentApiKey={settings.apiKey}
           currentModel={settings.model}
           currentClearOnClose={settings.clearOnClose}
+          initialTab={settingsModal.tab}
           onSave={handleSetupComplete}
           onRemoveKey={handleRemoveKey}
-          onClose={() => setShowSettings(false)}
+          onClose={() => setSettingsModal({ open: false, tab: 'general' })}
         />
       )}
     </>

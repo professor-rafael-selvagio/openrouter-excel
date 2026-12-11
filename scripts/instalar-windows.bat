@@ -5,7 +5,7 @@ setlocal EnableExtensions
 set "INSTALL_DIR=%LOCALAPPDATA%\OpenRouterExcel"
 set "ADDIN_ID=f4e2a8c1-7b3d-4e9a-9c5f-2d8a1b4e6f03"
 set "REG_PATH=HKCU\Software\Microsoft\Office\16.0\WEF\Developer"
-set "MANIFEST_URL=https://raw.githubusercontent.com/professor-rafael-selvagio/openrouter-excel/main/manifest.xml"
+set "MANIFEST_URL=https://professor-rafael-selvagio.github.io/openrouter-excel/downloads/manifest.xml"
 
 echo ==================================================
 echo   Instalador: OpenRouter AI para Excel (Windows)
