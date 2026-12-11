@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.2.1';
+export const APP_VERSION = '1.2.2';
 
 export const DEVELOPER_INFO = {
   name: 'Rafael de Sena Selvagio',
@@ -17,6 +17,13 @@ export interface VersionEntry {
 }
 
 export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: '1.2.2',
+    date: '11/12/2026',
+    highlights: [
+      'Lista enxuta e selecionada de modelos dividida em "Grátis (Sem custo)" e "Pagos (Requer créditos)", validada automaticamente contra os modelos ativos do OpenRouter.',
+    ],
+  },
   {
     version: '1.2.1',
     date: '11/12/2026',

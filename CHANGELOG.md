@@ -2,6 +2,10 @@
 
 Todas as mudanças relevantes do suplemento **OpenRouter AI para Excel** são documentadas neste arquivo.
 
+## [1.2.2] - 2026-12-11
+
+- **Seletor enxuto dividido em Grátis e Pagos:** reduzida a lista para 9 modelos principais verificados com endpoints ativos e agrupados claramente em **Grátis (Sem custo)** (3 modelos `:free`) e **Pagos (Requer créditos)** (6 modelos), mantendo validação automática na API do OpenRouter e opção de digitar ID manual em Configurações.
+
 ## [1.2.1] - 2026-12-11
 
 - **Modelos carregados ao vivo do OpenRouter:** a lista de modelos agora consulta diretamente `GET https://openrouter.ai/api/v1/models` em tempo real, filtrando apenas modelos ativos com suporte a `tools`, além de incluir campo de busca rápida em **Config**.

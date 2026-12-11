@@ -6,22 +6,27 @@ import type {
   OpenRouterToolCall,
   ToolExecutionLog,
 } from '../types';
-import { CURATED_MODELS, resolveActiveModelId } from './storage';
+import { FREE_MODELS, PAID_MODELS, resolveActiveModelId } from './storage';
 
 const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 const MAX_TOOL_ROUNDS = 20;
 
-let cachedLiveModels: ModelOption[] | null = null;
+export interface GroupedModels {
+  free: ModelOption[];
+  paid: ModelOption[];
+}
 
-export async function fetchAvailableModels(forceRefresh = false): Promise<ModelOption[]> {
-  if (cachedLiveModels && !forceRefresh) {
-    return cachedLiveModels;
+let cachedGroupedModels: GroupedModels | null = null;
+
+export async function fetchCuratedActiveModels(forceRefresh = false): Promise<GroupedModels> {
+  if (cachedGroupedModels && !forceRefresh) {
+    return cachedGroupedModels;
   }
 
   try {
     const response = await fetch(`${OPENROUTER_BASE_URL}/models`, { method: 'GET' });
     if (!response.ok) {
-      return CURATED_MODELS;
+      return { free: FREE_MODELS, paid: PAID_MODELS };
     }
 
     const payload = (await response.json()) as {
@@ -29,40 +34,59 @@ export async function fetchAvailableModels(forceRefresh = false): Promise<ModelO
         id?: string;
         name?: string;
         supported_parameters?: string[];
-        pricing?: { prompt?: string; completion?: string };
       }>;
     };
 
     const list = payload.data ?? [];
-    const toolCapable: ModelOption[] = [];
+    const activeToolIds = new Set<string>();
+    const fallbackFreePool: ModelOption[] = [];
 
     for (const item of list) {
       const id = item.id?.trim();
-      if (!id || id.includes(':batch')) continue;
+      if (!id || id.includes(':batch') || id.startsWith('~')) continue;
       const params = item.supported_parameters ?? [];
       if (!params.includes('tools')) continue;
+      activeToolIds.add(id);
 
-      const isFree =
-        id.endsWith(':free') ||
-        (Number(item.pricing?.prompt ?? 1) === 0 && Number(item.pricing?.completion ?? 1) === 0);
-      const displayName = item.name?.trim() || id;
-      const label = isFree && !displayName.toLowerCase().includes('free')
-        ? `${displayName} (Gratuito)`
-        : displayName;
-
-      toolCapable.push({ id, label });
+      if (id.endsWith(':free') && !FREE_MODELS.some((f) => f.id === id)) {
+        const cleanName = (item.name?.trim() || id).replace(/\s*\(free\)\s*/i, '').trim();
+        fallbackFreePool.push({
+          id,
+          label: `${cleanName} (Grátis)`,
+          tier: 'free',
+        });
+      }
     }
 
-    if (toolCapable.length === 0) {
-      return CURATED_MODELS;
+    if (activeToolIds.size === 0) {
+      return { free: FREE_MODELS, paid: PAID_MODELS };
     }
 
-    toolCapable.sort((a, b) => a.label.localeCompare(b.label));
-    cachedLiveModels = toolCapable;
-    return toolCapable;
+    // Keep only verified active curated models; top up Free up to 3 if any rotated out
+    const activeFree = FREE_MODELS.filter((m) => activeToolIds.has(m.id));
+    while (activeFree.length < 3 && fallbackFreePool.length > 0) {
+      const next = fallbackFreePool.shift();
+      if (next) activeFree.push(next);
+    }
+
+    const activePaid = PAID_MODELS.filter((m) => activeToolIds.has(m.id));
+
+    const result: GroupedModels = {
+      free: activeFree.length > 0 ? activeFree : FREE_MODELS,
+      paid: activePaid.length > 0 ? activePaid : PAID_MODELS,
+    };
+
+    cachedGroupedModels = result;
+    return result;
   } catch {
-    return CURATED_MODELS;
+    return { free: FREE_MODELS, paid: PAID_MODELS };
   }
+}
+
+// Keep compatibility export if needed
+export async function fetchAvailableModels(forceRefresh = false): Promise<ModelOption[]> {
+  const grouped = await fetchCuratedActiveModels(forceRefresh);
+  return [...grouped.free, ...grouped.paid];
 }
 
 export interface KeyValidationResult {

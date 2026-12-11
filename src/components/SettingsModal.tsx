@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { fetchAvailableModels, validateApiKey } from '../services/openrouter';
-import { CURATED_MODELS, DEFAULT_MODEL, resolveActiveModelId } from '../services/storage';
-import type { ModelOption } from '../types';
+import React, { useEffect, useState } from 'react';
+import { fetchCuratedActiveModels, type GroupedModels, validateApiKey } from '../services/openrouter';
+import { DEFAULT_MODEL, FREE_MODELS, PAID_MODELS, resolveActiveModelId } from '../services/storage';
 import { APP_VERSION, DEVELOPER_INFO, VERSION_HISTORY } from '../version';
 
 export type SettingsTab = 'general' | 'about';
@@ -30,57 +29,44 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   const [apiKey, setApiKey] = useState(currentApiKey);
   const [showKey, setShowKey] = useState(false);
-  const [liveModels, setLiveModels] = useState<ModelOption[]>(CURATED_MODELS);
-  const [isLoadingModels, setIsLoadingModels] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedModel, setSelectedModel] = useState(resolvedInitial);
-  const [customModel, setCustomModel] = useState('');
+  const [groups, setGroups] = useState<GroupedModels>({
+    free: FREE_MODELS,
+    paid: PAID_MODELS,
+  });
+  const initialInCurated =
+    FREE_MODELS.some((m) => m.id === resolvedInitial) ||
+    PAID_MODELS.some((m) => m.id === resolvedInitial);
+
+  const [selectedPreset, setSelectedPreset] = useState(
+    initialInCurated ? resolvedInitial : '__custom__'
+  );
+  const [customModel, setCustomModel] = useState(initialInCurated ? '' : resolvedInitial);
   const [clearOnClose, setClearOnClose] = useState(currentClearOnClose);
   const [isValidating, setIsValidating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const loadModels = async (force = false) => {
-    setIsLoadingModels(true);
-    const models = await fetchAvailableModels(force);
-    setLiveModels(models);
-    const exists =
-      models.some((m) => m.id === resolvedInitial) ||
-      CURATED_MODELS.some((m) => m.id === resolvedInitial);
-    if (!exists && resolvedInitial) {
-      setSelectedModel('__custom__');
-      setCustomModel(resolvedInitial);
-    }
-    setIsLoadingModels(false);
-  };
-
   useEffect(() => {
-    void loadModels(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const { recommended, freeModels, otherModels } = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    const matches = (m: ModelOption) =>
-      !q || m.label.toLowerCase().includes(q) || m.id.toLowerCase().includes(q);
-
-    const liveIds = new Set(liveModels.map((m) => m.id));
-    const rec = CURATED_MODELS.filter(
-      (m) => (liveIds.size === 0 || liveIds.has(m.id)) && matches(m)
-    );
-    const recIds = new Set(CURATED_MODELS.map((m) => m.id));
-    const free = liveModels.filter(
-      (m) => !recIds.has(m.id) && m.id.endsWith(':free') && matches(m)
-    );
-    const others = liveModels.filter(
-      (m) => !recIds.has(m.id) && !m.id.endsWith(':free') && matches(m)
-    );
-    return { recommended: rec, freeModels: free, otherModels: others };
-  }, [liveModels, searchQuery]);
+    let mounted = true;
+    void fetchCuratedActiveModels().then((res) => {
+      if (!mounted) return;
+      setGroups(res);
+      const existsInActive =
+        res.free.some((m) => m.id === resolvedInitial) ||
+        res.paid.some((m) => m.id === resolvedInitial);
+      if (!existsInActive && resolvedInitial) {
+        setSelectedPreset('__custom__');
+        setCustomModel(resolvedInitial);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [resolvedInitial]);
 
   const effectiveModel =
-    selectedModel === '__custom__'
+    selectedPreset === '__custom__'
       ? resolveActiveModelId(customModel.trim() || DEFAULT_MODEL)
-      : resolveActiveModelId(selectedModel);
+      : resolveActiveModelId(selectedPreset);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,65 +149,33 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </button>
             </div>
 
-            <div className="label-row">
-              <label className="field-label" htmlFor="settings-model-select">
-                Modelo ({liveModels.length} ativos no OpenRouter)
-              </label>
-              <button
-                type="button"
-                className="link-btn"
-                onClick={() => void loadModels(true)}
-                disabled={isLoadingModels}
-              >
-                {isLoadingModels ? 'Atualizando...' : 'Atualizar lista'}
-              </button>
-            </div>
-
-            <input
-              type="text"
-              className="text-input"
-              placeholder="Filtrar modelos (ex: claude, gemini, gpt, free)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-
+            <label className="field-label" htmlFor="settings-model-select">
+              Modelo do OpenRouter
+            </label>
             <select
               id="settings-model-select"
               className="select-input"
-              value={selectedModel}
-              onChange={(e) => setSelectedModel(e.target.value)}
+              value={selectedPreset}
+              onChange={(e) => setSelectedPreset(e.target.value)}
             >
-              {recommended.length > 0 && (
-                <optgroup label="Recomendados">
-                  {recommended.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
-                  ))}
-                </optgroup>
-              )}
-              {freeModels.length > 0 && (
-                <optgroup label="Gratuitos (:free)">
-                  {freeModels.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
-                  ))}
-                </optgroup>
-              )}
-              {otherModels.length > 0 && (
-                <optgroup label="Todos os modelos compatíveis (OpenRouter)">
-                  {otherModels.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label} ({m.id})
-                    </option>
-                  ))}
-                </optgroup>
-              )}
-              <option value="__custom__">Outro modelo (digitar ID manualmente)...</option>
+              <optgroup label="Grátis (Sem custo)">
+                {groups.free.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.label}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Pagos (Requer créditos)">
+                {groups.paid.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.label}
+                  </option>
+                ))}
+              </optgroup>
+              <option value="__custom__">Outro modelo (digitar ID)...</option>
             </select>
 
-            {selectedModel === '__custom__' && (
+            {selectedPreset === '__custom__' && (
               <>
                 <label className="field-label" htmlFor="settings-custom-model">
                   ID do modelo no OpenRouter

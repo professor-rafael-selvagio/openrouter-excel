@@ -55,6 +55,7 @@ export interface SelectionSummary {
 export interface ModelOption {
   id: string;
   label: string;
+  tier?: 'free' | 'paid';
 }
 
 export interface SavedPrompt {
