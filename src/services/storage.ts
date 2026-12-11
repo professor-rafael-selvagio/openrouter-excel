@@ -8,7 +8,7 @@ const SAVED_PROMPTS_STORAGE_KEY = 'openrouter_excel_saved_prompts';
 export const DEFAULT_MODEL = 'openai/gpt-4o-mini';
 
 export const FREE_MODELS: ModelOption[] = [
-  { id: 'openai/gpt-4o-mini', label: 'OpenAI: ChatGPT 4o Mini', tier: 'free' },
+  { id: 'openai/gpt-4o-mini', label: 'OpenAI: ChatGPT 4o Mini (Grátis)', tier: 'free' },
   { id: 'google/gemma-4-31b-it:free', label: 'Google: Gemma 4 31B (Grátis)', tier: 'free' },
   { id: 'meta/muse-ember-1.1:free', label: 'Meta: Muse Ember 1.1 (Grátis)', tier: 'free' },
   {

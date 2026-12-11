@@ -24,3 +24,10 @@ for (const [src, dest] of files) {
   fs.copyFileSync(path.join(root, src), path.join(outDir, dest));
   console.log(`Copied ${src} -> dist/downloads/${dest}`);
 }
+
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+fs.writeFileSync(
+  path.join(root, 'dist', 'version.json'),
+  JSON.stringify({ version: pkg.version })
+);
+console.log(`Wrote dist/version.json (${pkg.version})`);

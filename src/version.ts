@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.2.2';
+export const APP_VERSION = '1.2.3';
 
 export const DEVELOPER_INFO = {
   name: 'Rafael de Sena Selvagio',
@@ -17,6 +17,13 @@ export interface VersionEntry {
 }
 
 export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: '1.2.3',
+    date: '11/12/2026',
+    highlights: [
+      'OpenAI: ChatGPT 4o Mini movido para o topo do grupo "Grátis (Sem custo)" e atualização automática de cache do painel no Excel.',
+    ],
+  },
   {
     version: '1.2.2',
     date: '11/12/2026',
